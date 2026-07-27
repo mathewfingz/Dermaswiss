@@ -1,5 +1,5 @@
 {% comment %}
-  "Retinol Under the Microscope" talk — invitation + registration + direct checkout.
+  "Non-Surgical Facial Lifting" talk — invitation + registration + direct checkout.
   Seat cap is enforced by product inventory (30 units, DENY policy):
   this section only reflects it; the real block happens at checkout.
 {% endcomment %}
@@ -15,20 +15,20 @@
   <div class="rc-inner">
 
     <header class="rc-hero">
-      <p class="rc-eyebrow">In-person talk &middot; Live demonstration</p>
-      <h1 class="rc-title">Retinol Under the Microscope</h1>
-      <p class="rc-sub">What every esthetician needs to know</p>
+      <p class="rc-eyebrow">In-person talk &middot; Exclusively for esthetics professionals</p>
+      <h1 class="rc-title">Non-Surgical Facial Lifting</h1>
+      <p class="rc-sub">with peptides and microcurrents</p>
     </header>
 
     <div class="rc-speaker">
-      <img class="rc-speaker-img" src="{{ 'retinol-dr-arguelles.jpg' | asset_url }}" alt="Dr. Miguel Arguelles" width="360" height="540" loading="eager">
+      <img class="rc-speaker-img" src="{{ 'retinol-dr-arguelles.jpg' | asset_url }}" alt="Dr. Miguel Arg&uuml;elles" width="360" height="540" loading="eager">
       <div class="rc-speaker-info">
         <p class="rc-label">Speaker</p>
-        <h2 class="rc-speaker-name">Dr. Miguel Arguelles</h2>
+        <h2 class="rc-speaker-name">Dr. Miguel Arg&uuml;elles</h2>
         <ul class="rc-facts">
-          <li><span>Date</span>Tuesday, July 14</li>
-          <li><span>Time</span>9:30 AM</li>
-          <li><span>Admission</span>$15.00 USD</li>
+          <li><span>Date</span>Tuesday, August 4</li>
+          <li><span>Time</span>9:30 AM (Eastern)</li>
+          <li><span>Admission</span>$20.00 USD</li>
           <li><span>Seats</span>Limited to {{ section.settings.total_cupos }}</li>
         </ul>
       </div>
@@ -48,7 +48,7 @@
       </div>
     {%- else -%}
       <div class="rc-count">
-        <strong>{{ qty }} of {{ section.settings.total_cupos }} seats left</strong> &mdash; your seat is confirmed once you complete the $15.00 USD payment.
+        <strong>{{ qty }} of {{ section.settings.total_cupos }} seats left</strong> &mdash; your seat is confirmed once you complete the $20.00 USD payment.
       </div>
 
       <form id="rc-form" class="rc-form" novalidate>
@@ -114,7 +114,7 @@
         </div>
 
         <button type="submit" class="rc-submit" id="rc-submit">
-          Reserve my seat &mdash; pay $15.00
+          Reserve my seat &mdash; pay $20.00
         </button>
         <p class="rc-fine">You&rsquo;ll be taken straight to the store&rsquo;s secure checkout. Your registration is confirmed upon payment.</p>
       </form>
@@ -163,7 +163,7 @@
       if (negocio === 'Yes') p.set('attributes[Business name]', v('negocio_nombre'));
       p.set('attributes[Professional license number]', v('licencia'));
       p.set('attributes[How did you hear about DermaSwiss]', v('referencia'));
-      p.set('note', 'Registration — Retinol Under the Microscope talk (July 14)');
+      p.set('note', 'Registration — Non-Surgical Facial Lifting talk (August 4)');
 
       btn.disabled = true;
       btn.textContent = 'Taking you to checkout…';
@@ -241,7 +241,7 @@
       "type": "text",
       "id": "ticket_handle",
       "label": "Ticket product handle",
-      "default": "entrada-retinol-bajo-la-lupa"
+      "default": "entrada-lifting-facial-no-quirurgico"
     },
     {
       "type": "text",
