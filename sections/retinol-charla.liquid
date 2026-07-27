@@ -47,10 +47,6 @@
         <p>All {{ section.settings.total_cupos }} seats for this talk have been reserved. Thank you for your interest!</p>
       </div>
     {%- else -%}
-      <div class="rc-count">
-        <strong>{{ qty }} of {{ section.settings.total_cupos }} seats left</strong> &mdash; your seat is confirmed once you complete the $20.00 USD payment.
-      </div>
-
       <form id="rc-form" class="rc-form" novalidate>
         <h3 class="rc-form-title">Registration</h3>
 
@@ -200,7 +196,6 @@
   .rc-address-btn { display: inline-block; margin-top: 18px; background: #fff; color: #192d39; font-weight: 700; text-decoration: none; border-radius: 999px; padding: 12px 26px; font-size: 15px; }
   .rc-address-btn:hover { background: #db0032; color: #fff; }
 
-  .rc-count { background: rgba(219,0,50,.08); border: 1px dashed rgba(219,0,50,.45); color: #8f0021; border-radius: 14px; padding: 14px 18px; text-align: center; font-size: 15px; margin-bottom: 20px; }
   .rc-soldout { background: #fff; border-radius: 20px; text-align: center; padding: 48px 24px; box-shadow: 0 12px 40px rgba(25,45,57,.08); }
   .rc-soldout h2 { color: #db0032; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 10px; }
   .rc-soldout p { margin: 0; opacity: .75; }
