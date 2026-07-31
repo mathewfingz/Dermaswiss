@@ -1,0 +1,453 @@
+{% comment %}
+  DERMASWISS — SISTEMA LÁMINA · LÁMINA 01 / 03 — "Since 1992"
+  Sección autocontenida. Bilingüe EN/ES en un solo markup (assigns).
+  Prefijo de clase: .dss-  ·  Numeral de página: 34+  ·  Plano rojo: bloque 03 (HOY)
+  Sin red externa, sin JS, sin dependencias del CSS del tema.
+  TRAMPA LIQUID: en el <style> jamás dos llaves de apertura adyacentes.
+{% endcomment %}
+
+{%- assign L = request.locale.iso_code -%}
+{%- assign root = routes.root_url | append: '/' | replace: '//', '/' -%}
+
+{%- comment -%} handles de las 3 láminas — verificar contra pages.json antes de publicar {%- endcomment -%}
+{%- assign h_p1 = 'since-1992' -%}
+{%- assign h_p2 = 'pro-benefits-1' -%}
+{%- assign h_p3 = 'faq' -%}
+
+{%- if L == 'es' -%}
+
+  {%- assign t_title      = 'DERMASWISS<br>DESDE 1992' -%}
+  {%- assign t_num_cap    = 'A&Ntilde;OS &middot; SUIZA' -%}
+
+  {%- assign t_lbl_01     = 'ORIGEN' -%}
+  {%- assign t_data_01    = '1992' -%}
+  {%- assign t_p1         = '<span class="dss-leadin">Desde hace m&aacute;s de tres d&eacute;cadas,</span> DermaSwiss es sin&oacute;nimo de confianza en el cuidado profesional de la piel. Nuestra historia naci&oacute; de una convicci&oacute;n: que la est&eacute;tica profesional merece productos y conocimiento del m&aacute;s alto nivel. Ese camino comenz&oacute; en Suiza y se transform&oacute; en un est&aacute;ndar global para esteticistas, m&eacute;dicos est&eacute;ticos y las escuelas que forman a los profesionales del ma&ntilde;ana.' -%}
+
+  {%- assign t_lbl_02     = 'RIGOR' -%}
+  {%- assign t_data_02    = 'SUIZA' -%}
+  {%- assign t_note_1     = 'CIENCIA COSM&Eacute;TICA SUIZA' -%}
+  {%- assign t_note_2     = 'LA SALA DE TRATAMIENTO' -%}
+  {%- assign t_note_3     = 'EDUCACI&Oacute;N &middot; PROTOCOLOS &middot; COMUNIDAD' -%}
+  {%- assign t_p2         = 'Cada una de nuestras f&oacute;rmulas responde al rigor de la ciencia cosm&eacute;tica suiza, y cada producto est&aacute; dise&ntilde;ado para dar resultados donde realmente importa: en la sala de tratamiento. Pero nuestro compromiso nunca se limit&oacute; a la f&oacute;rmula. Desde el primer d&iacute;a entendimos que un profesional bien formado es el verdadero resultado que una marca puede ofrecer, y por eso construimos todo un ecosistema de educaci&oacute;n, protocolos y comunidad alrededor de esa convicci&oacute;n.' -%}
+
+  {%- assign t_lbl_03     = 'HOY' -%}
+  {%- assign t_p3         = 'Hoy, m&aacute;s de 34 a&ntilde;os despu&eacute;s, DermaSwiss es mucho m&aacute;s que una l&iacute;nea de skincare. Es la compa&ntilde;era de tu carrera profesional, acompa&ntilde;ando a cada especialista en cada etapa &mdash;desde la primera licencia hasta la reputaci&oacute;n consolidada&mdash; con productos de calidad suiza, protocolos comprobados y una comunidad que crece junto a cada mano que conf&iacute;a en nosotros.' -%}
+
+  {%- assign t_index      = '&Iacute;NDICE' -%}
+  {%- assign t_ix_1       = 'Calendario Mensual' -%}
+  {%- assign t_ix_2       = 'Abrir cuenta Professional' -%}
+  {%- assign t_ix_3       = 'Contacto' -%}
+
+  {%- assign t_folio_1    = '01 &mdash; DESDE 1992' -%}
+  {%- assign t_folio_2    = '02 &mdash; BENEFICIOS' -%}
+  {%- assign t_folio_3    = '03 &mdash; FAQ' -%}
+  {%- assign t_imprint    = 'DERMASWISS PROFESSIONAL &middot; SUIZA 1992' -%}
+
+{%- else -%}
+
+  {%- assign t_title      = 'DERMASWISS<br>SINCE 1992' -%}
+  {%- assign t_num_cap    = 'YEARS &middot; SWITZERLAND' -%}
+
+  {%- assign t_lbl_01     = 'ORIGIN' -%}
+  {%- assign t_data_01    = '1992' -%}
+  {%- assign t_p1         = '<span class="dss-leadin">For more than three decades,</span> DermaSwiss has stood as a trusted name in professional skincare. Born from a single conviction &mdash; that professional aesthetics deserves products and knowledge of the highest level &mdash; our journey began in Switzerland and has grown into a global standard for estheticians, aesthetic physicians, and the schools that train them.' -%}
+
+  {%- assign t_lbl_02     = 'DISCIPLINE' -%}
+  {%- assign t_data_02    = 'SWITZERLAND' -%}
+  {%- assign t_note_1     = 'SWISS COSMETIC SCIENCE' -%}
+  {%- assign t_note_2     = 'THE TREATMENT ROOM' -%}
+  {%- assign t_note_3     = 'EDUCATION &middot; PROTOCOLS &middot; COMMUNITY' -%}
+  {%- assign t_p2         = 'Every formulation we create is held to the rigorous discipline of Swiss cosmetic science, and every product is designed to perform where it matters most: in the treatment room. But our commitment has never stopped at the formula. From day one, we understood that a well-trained professional is the true result a brand delivers, and we built an entire ecosystem of education, protocols, and community around that belief.' -%}
+
+  {%- assign t_lbl_03     = 'TODAY' -%}
+  {%- assign t_p3         = 'Today, 34+ years later, DermaSwiss is far more than a skincare line. It is the partner of your career &mdash; accompanying professionals across every stage, from first license to lasting reputation, with Swiss-quality products, proven protocols, and a community that grows alongside every hand that trusts us.' -%}
+
+  {%- assign t_index      = 'INDEX' -%}
+  {%- assign t_ix_1       = 'Monthly Calendar' -%}
+  {%- assign t_ix_2       = 'Open a Professional account' -%}
+  {%- assign t_ix_3       = 'Contact' -%}
+
+  {%- assign t_folio_1    = '01 &mdash; SINCE 1992' -%}
+  {%- assign t_folio_2    = '02 &mdash; BENEFITS' -%}
+  {%- assign t_folio_3    = '03 &mdash; FAQ' -%}
+  {%- assign t_imprint    = 'DERMASWISS PROFESSIONAL &middot; SWITZERLAND 1992' -%}
+
+{%- endif -%}
+
+{%- assign path_prefix = root | upcase -%}
+
+<section class="dss">
+  <div class="dss-wrap">
+
+    <!-- ── MASTHEAD ─────────────────────────────────────────────── -->
+    <header class="dss-masthead dss-row">
+
+      <div class="dss-rail">
+        <p class="dss-nano">DERMASWISSPRO.COM</p>
+        <p class="dss-nano">PLATE 01 / 03</p>
+      </div>
+
+      <div class="dss-numeral-col">
+        <p class="dss-numeral">34+</p>
+        <p class="dss-micro">{{ t_num_cap }}</p>
+      </div>
+
+      <div class="dss-axis">
+        <h1 class="dss-display">{{ t_title }}</h1>
+      </div>
+
+      <div class="dss-redrule" aria-hidden="true"></div>
+
+    </header>
+
+    <!-- ── BLOQUE 01 — ORIGEN ───────────────────────────────────── -->
+    <div class="dss-block dss-row">
+
+      <div class="dss-rail">
+        <span class="dss-tick" aria-hidden="true"></span>
+        <p class="dss-micro dss-micro--red">01 / 03</p>
+        <p class="dss-micro">{{ t_lbl_01 }}</p>
+        <p class="dss-micro dss-micro--red dss-rail-data">{{ t_data_01 }}</p>
+      </div>
+
+      <div class="dss-lead-col">
+        <p class="dss-lead dss-lead--cap">{{ t_p1 }}</p>
+      </div>
+
+    </div>
+
+    <!-- ── BLOQUE 02 — RIGOR Y ECOSISTEMA ───────────────────────── -->
+    <div class="dss-block dss-row">
+
+      <div class="dss-rail">
+        <span class="dss-tick" aria-hidden="true"></span>
+        <p class="dss-micro dss-micro--red">02 / 03</p>
+        <p class="dss-micro">{{ t_lbl_02 }}</p>
+        <p class="dss-micro dss-micro--red dss-rail-data">{{ t_data_02 }}</p>
+      </div>
+
+      <div class="dss-field-a">
+        <ul class="dss-note">
+          <li class="dss-micro">{{ t_note_1 }}</li>
+          <li class="dss-micro">{{ t_note_2 }}</li>
+          <li class="dss-micro">{{ t_note_3 }}</li>
+        </ul>
+      </div>
+
+      <div class="dss-field-b">
+        <p class="dss-p">{{ t_p2 }}</p>
+      </div>
+
+    </div>
+
+    <!-- ── BLOQUE 03 — HOY · PLANO ROJO ─────────────────────────── -->
+    <div class="dss-block dss-row">
+      <div class="dss-plane dss-row">
+
+        <div class="dss-rail">
+          <span class="dss-tick dss-tick--rev" aria-hidden="true"></span>
+          <p class="dss-micro dss-micro--rev">03 / 03</p>
+          <p class="dss-micro dss-micro--rev">{{ t_lbl_03 }}</p>
+        </div>
+
+        <div class="dss-axis dss-plane-axis">
+          <p class="dss-thesis">{{ t_p3 }}</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── ÍNDICE DE CIERRE ─────────────────────────────────────── -->
+    <div class="dss-block dss-row">
+
+      <div class="dss-rail">
+        <p class="dss-micro">{{ t_index }}</p>
+      </div>
+
+      <div class="dss-axis">
+        <ol class="dss-index">
+          <li>
+            <a class="dss-index-row" href="{{ root }}pages/monthly-calendar">
+              <span class="dss-micro dss-micro--red dss-ix-n">01</span>
+              <span class="dss-h3 dss-ix-name">{{ t_ix_1 }}</span>
+              <span class="dss-dots" aria-hidden="true"></span>
+              <span class="dss-nano dss-ix-path" aria-hidden="true">{{ path_prefix }}PAGES/MONTHLY-CALENDAR</span>
+            </a>
+          </li>
+          <li>
+            <a class="dss-index-row" href="{{ root }}pages/registerform">
+              <span class="dss-micro dss-micro--red dss-ix-n">02</span>
+              <span class="dss-h3 dss-ix-name">{{ t_ix_2 }}</span>
+              <span class="dss-dots" aria-hidden="true"></span>
+              <span class="dss-nano dss-ix-path" aria-hidden="true">{{ path_prefix }}PAGES/REGISTERFORM</span>
+            </a>
+          </li>
+          <li>
+            <a class="dss-index-row" href="{{ root }}pages/contact">
+              <span class="dss-micro dss-micro--red dss-ix-n">03</span>
+              <span class="dss-h3 dss-ix-name">{{ t_ix_3 }}</span>
+              <span class="dss-dots" aria-hidden="true"></span>
+              <span class="dss-nano dss-ix-path" aria-hidden="true">{{ path_prefix }}PAGES/CONTACT</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+
+    </div>
+
+    <!-- ── FOLIO ────────────────────────────────────────────────── -->
+    <footer class="dss-foot">
+      <div class="dss-folio-rule" aria-hidden="true"></div>
+      <p class="dss-folio">
+        <span class="dss-nano is-current">{{ t_folio_1 }}</span>
+        <a class="dss-nano" href="{{ root }}pages/{{ h_p2 }}">{{ t_folio_2 }}</a>
+        <a class="dss-nano" href="{{ root }}pages/{{ h_p3 }}">{{ t_folio_3 }}</a>
+      </p>
+      <p class="dss-nano dss-imprint">{{ t_imprint }}</p>
+    </footer>
+
+  </div>
+</section>
+
+<style>
+/* =========================================================================
+   DERMASWISS — SISTEMA LÁMINA · bloque de tokens (lámina 01)
+   ========================================================================= */
+.dss {
+  --ds-red:       #db0032;
+  --ds-red-deep:  #a80028;
+  --ds-ink:       #1a1c21;
+  --ds-stone:     #6d6a67;
+  --ds-paper:     #fdfbf9;
+  --ds-line:      #ece5df;
+  --ds-line-ink:  rgba(26, 28, 33, .16);
+  --ds-line-rev:  rgba(255, 255, 255, .30);
+
+  --ds-sans: var(--font-heading-family, 'DM Sans', system-ui, sans-serif);
+  --ds-text: var(--font-body-family, 'DM Sans', system-ui, sans-serif);
+  --ds-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --ds-w-reg: 400;
+  --ds-w-bold: 700;
+
+  --ds-max: 1280px;
+  --ds-pad: clamp(20px, 4.5vw, 72px);
+  --ds-gap: clamp(14px, 1.7vw, 26px);
+
+  --ds-block: clamp(56px, 7.5vw, 112px);
+  --ds-stack: clamp(20px, 2.4vw, 34px);
+  --ds-s1: 8px;
+  --ds-s2: 16px;
+  --ds-s3: 24px;
+  --ds-s4: 40px;
+
+  --ds-fs-display: clamp(44px, 8.6vw, 112px);
+  --ds-fs-numeral: clamp(64px, 13vw, 188px);
+  --ds-fs-h2:      clamp(24px, 2.9vw, 38px);
+  --ds-fs-h3:      clamp(19px, 2.1vw, 26px);
+  --ds-fs-thesis:  clamp(20px, 2.4vw, 32px);
+  --ds-fs-lead:    clamp(18px, 1.6vw, 22px);
+  --ds-fs-body:    clamp(15.5px, 1.05vw, 17px);
+  --ds-fs-micro:   12px;
+  --ds-fs-nano:    11px;
+
+  --ds-rule:     1px solid var(--ds-line);
+  --ds-rule-ink: 1px solid var(--ds-line-ink);
+
+  background: var(--ds-paper);
+  color: var(--ds-ink);
+  font-family: var(--ds-text);
+  font-size: var(--ds-fs-body);
+  font-weight: var(--ds-w-reg);
+  line-height: 1.62;
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-font-smoothing: antialiased;
+  padding-block: clamp(40px, 6vw, 88px) clamp(48px, 7vw, 104px);
+}
+
+/* prohibiciones duras del sistema */
+.dss *,
+.dss *::before,
+.dss *::after { box-sizing: border-box; }
+.dss * { min-width: 0; border-radius: 0; box-shadow: none; text-align: left; }
+.dss :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; }
+.dss :where(h1, h2, h3) { font-family: var(--ds-sans); }
+.dss p { overflow-wrap: break-word; }
+.dss ol, .dss ul { list-style: none; padding: 0; margin: 0; }
+
+/* ── escala tipográfica ──────────────────────────────────────────────── */
+.dss-display { font-family: var(--ds-sans); font-size: var(--ds-fs-display); font-weight: var(--ds-w-reg); line-height: .88; letter-spacing: -.022em; text-transform: uppercase; }
+.dss-numeral { font-family: var(--ds-sans); font-size: var(--ds-fs-numeral); font-weight: var(--ds-w-reg); line-height: .78; letter-spacing: -.05em; margin-bottom: -.08em; font-variant-numeric: tabular-nums; }
+.dss-h3 { font-size: var(--ds-fs-h3); font-weight: var(--ds-w-bold); line-height: 1.18; letter-spacing: -.015em; }
+.dss-thesis { font-size: var(--ds-fs-thesis); font-weight: var(--ds-w-reg); line-height: 1.30; letter-spacing: -.018em; color: #fff; max-width: 24em; }
+.dss-lead { font-size: var(--ds-fs-lead); line-height: 1.46; letter-spacing: -.008em; max-width: 46ch; }
+.dss-p { font-size: var(--ds-fs-body); line-height: 1.62; max-width: 62ch; }
+.dss-p + .dss-p { margin-top: var(--ds-s2); }
+.dss-micro { font-family: var(--ds-mono); font-size: var(--ds-fs-micro); font-weight: var(--ds-w-reg); line-height: 1.25; letter-spacing: .06em; text-transform: uppercase; color: var(--ds-stone); }
+.dss-micro--red { color: var(--ds-red); }
+.dss-micro--rev { color: #fff; }
+.dss-nano { font-family: var(--ds-mono); font-size: var(--ds-fs-nano); font-weight: var(--ds-w-reg); line-height: 1.35; letter-spacing: .06em; text-transform: uppercase; color: var(--ds-stone); }
+.dss-leadin { font-weight: var(--ds-w-bold); text-transform: uppercase; letter-spacing: .015em; }
+
+/* capitular — existe UNA sola vez en todo el sistema */
+.dss-lead--cap::first-letter {
+  float: left;
+  font-family: var(--ds-sans);
+  font-size: 3.6em;
+  line-height: .76;
+  font-weight: var(--ds-w-reg);
+  letter-spacing: -.03em;
+  padding: .02em .12em 0 0;
+  color: var(--ds-ink);
+}
+
+/* ── rejilla ─────────────────────────────────────────────────────────── */
+.dss-wrap { max-width: var(--ds-max); margin-inline: auto; padding-inline: var(--ds-pad); }
+.dss-row  { display: grid; column-gap: var(--ds-gap); row-gap: var(--ds-s2); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.dss-rail, .dss-axis, .dss-field-a, .dss-field-b, .dss-lead-col, .dss-numeral-col { grid-column: 1 / 5; }
+.dss-axis, .dss-field-a, .dss-field-b, .dss-lead-col { border-left: 0; padding-left: 0; }
+
+/* ── ritmo vertical: el padding va en los HIJOS del bloque ───────────── */
+.dss-masthead { padding-bottom: var(--ds-block); }
+.dss-block { border-top: var(--ds-rule); }
+.dss-block > * { padding-block: var(--ds-block); }
+/* campo A y campo B apilados (<960px): un solo respiro entre ellos, no dos bloques */
+.dss-field-a { padding-bottom: var(--ds-stack); }
+.dss-field-b { padding-top: 0; }
+
+.dss-redrule { grid-column: 1 / 5; height: 2px; background: var(--ds-red); margin-top: var(--ds-stack); }
+
+/* ── canaleta ────────────────────────────────────────────────────────── */
+.dss-rail > * + * { margin-top: var(--ds-s1); }
+.dss-tick { display: block; width: 100%; max-width: none; height: 2px; background: var(--ds-red); margin-bottom: 14px; }
+.dss-rail > .dss-tick + * { margin-top: 0; }
+.dss-rail-data { margin-top: var(--ds-s4); }
+.dss-tick--rev { background: rgba(255, 255, 255, .6); }
+
+/* nota mono del bloque 02 */
+.dss-note li + li { margin-top: var(--ds-s1); }
+
+/* ── numeral contrapeso ──────────────────────────────────────────────── */
+/* a 320px todo va a bandera izquierda; el contrapeso a la derecha nace en tablet */
+.dss .dss-numeral-col { text-align: left; }
+
+/* ── plano rojo ──────────────────────────────────────────────────────── */
+.dss-plane {
+  grid-column: 1 / -1;
+  margin-inline: calc(-1 * var(--ds-pad));
+  padding-inline: var(--ds-pad);
+  background: var(--ds-red);
+  color: #fff;
+}
+.dss-block > .dss-plane { padding-block: 0; }
+.dss-plane > * { padding-block: clamp(48px, 6vw, 96px); }
+.dss-plane .dss-axis { border-left-color: var(--ds-line-rev); }
+
+/* ── enlaces ─────────────────────────────────────────────────────────── */
+.dss a {
+  color: var(--ds-ink);
+  text-decoration: none;
+  box-shadow: inset 0 -1px 0 var(--ds-red);
+  transition: box-shadow .12s linear, color .12s linear, background-color .12s linear;
+}
+.dss a:hover { color: var(--ds-red-deep); box-shadow: inset 0 -2px 0 var(--ds-red-deep); }
+.dss a:focus-visible { outline: 2px solid var(--ds-red); outline-offset: 3px; }
+
+/* ── índice de cierre — fila de registro, jamás un botón ─────────────── */
+.dss .dss-index-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--ds-gap);
+  border-top: var(--ds-rule);
+  padding-block: 22px;
+  padding-inline: 12px;
+  margin-inline: -12px;
+  color: var(--ds-ink);
+  box-shadow: none;
+}
+.dss-index li:last-child .dss-index-row { border-bottom: var(--ds-rule); }
+.dss-index-row .dss-dots, .dss-index-row .dss-ix-path { display: none; }
+.dss .dss-index-row:hover { background: var(--ds-red); color: #fff; box-shadow: none; }
+.dss .dss-index-row:hover .dss-micro, .dss .dss-index-row:hover .dss-nano { color: #fff; }
+.dss .dss-index-row:hover .dss-dots { border-bottom-color: rgba(255, 255, 255, .5); }
+.dss-dots { flex: 1 1 auto; border-bottom: 1px dotted var(--ds-line-ink); transform: translateY(-.28em); }
+
+/* ── folio ───────────────────────────────────────────────────────────── */
+.dss-foot { padding-top: var(--ds-block); }
+.dss-folio-rule {
+  height: 8px;
+  border-top: 1px solid var(--ds-line-ink);
+  background-image: repeating-linear-gradient(to right, var(--ds-line-ink) 0 1px, transparent 1px 48px);
+  background-size: 48px 4px;
+  background-repeat: repeat-x;
+  margin-bottom: 14px;
+}
+.dss-folio { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.dss-folio .is-current { color: var(--ds-red); }
+.dss-folio a { color: var(--ds-stone); box-shadow: inset 0 -1px 0 var(--ds-line-ink); }
+.dss-folio a:hover { color: var(--ds-red-deep); box-shadow: inset 0 -1px 0 var(--ds-red-deep); }
+.dss-imprint { margin-top: var(--ds-s2); }
+
+/* =========================================================================
+   TABLET — desde 600px (8 columnas)
+   ========================================================================= */
+@media (min-width: 600px) { .dss-row { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (min-width: 600px) { .dss-rail { grid-column: 1 / 3; } }
+@media (min-width: 600px) { .dss-axis, .dss-field-a, .dss-field-b, .dss-lead-col { grid-column: 3 / 9; } }
+@media (min-width: 600px) { .dss-numeral-col { grid-column: 3 / 9; } }
+@media (min-width: 600px) { .dss-axis, .dss-field-a, .dss-field-b, .dss-lead-col { border-left: var(--ds-rule); padding-left: var(--ds-gap); } }
+@media (min-width: 600px) { .dss-redrule { grid-column: 3 / 5; } }
+@media (min-width: 600px) { .dss-tick { max-width: 48px; } }
+/* el eje arranca en el registro, no en el masthead: aquí el hairline se calla
+   pero la sangría se mantiene, para que el h1 alinee con el texto de abajo */
+@media (min-width: 600px) { .dss-masthead .dss-axis { border-left-color: transparent; } }
+/* `.dss * { text-align:left }` alcanza a los hijos por selector directo, así que el
+   text-align del contenedor no basta: hay que re-alinear el numeral y su caption. */
+@media (min-width: 600px) { .dss .dss-numeral-col, .dss .dss-numeral-col > * { text-align: right; } }
+@media (min-width: 600px) { .dss .dss-index-row { grid-template-columns: 48px minmax(0, 1fr); } }
+/* el eje no puede tener costuras: entre 600 y 959 los campos A/B se apilan en la misma
+   columna, y un row-gap partiría el border-left en dos. El aire lo pone el padding. */
+@media (min-width: 600px) { .dss-block { row-gap: 0; } }
+
+/* =========================================================================
+   DESKTOP — desde 960px (12 columnas · la composición real)
+   ========================================================================= */
+@media (min-width: 960px) { .dss-row { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .dss-rail { grid-column: 1 / 4; } }
+@media (min-width: 960px) { .dss-axis { grid-column: 4 / 13; } }
+@media (min-width: 960px) { .dss-field-a { grid-column: 4 / 8; } }
+@media (min-width: 960px) { .dss-field-b { grid-column: 8 / 13; } }
+@media (min-width: 960px) { .dss-lead-col { grid-column: 4 / 10; } }
+@media (min-width: 960px) { .dss-numeral-col { grid-column: 9 / 13; } }
+@media (min-width: 960px) { .dss-plane-axis { grid-column: 4 / 11; } }
+@media (min-width: 960px) { .dss-redrule { grid-column: 4 / 6; } }
+/* a 12 columnas el campo B ya no cuelga del eje: vuelve a su propio margen */
+@media (min-width: 960px) { .dss-field-b { border-left: 0; padding-left: 0; padding-top: var(--ds-block); } }
+@media (min-width: 960px) { .dss-field-a { padding-bottom: var(--ds-block); } }
+/* La ruta mono no se rompe por palabras: a 600px su min-content más el nombre del
+   destino no caben en el eje y desbordan la fila. Puntos guía y ruta nacen a 960px. */
+@media (min-width: 960px) { .dss .dss-index-row { grid-template-columns: 48px auto minmax(24px, 1fr) auto; } }
+@media (min-width: 960px) { .dss-index-row .dss-dots, .dss-index-row .dss-ix-path { display: block; } }
+@media (min-width: 960px) { .dss .dss-index-row .dss-ix-path { text-align: right; } }
+
+@media (max-width: 599px) { .dss-lead--cap::first-letter { font-size: 3.1em; } }
+
+/* Guarda de 320px: el piso de 44px del clamp deja "DERMASWISS" en ~282px sobre
+   280px útiles y saca barra horizontal. Debajo de 360px el titular escala con
+   el viewport. Sin hyphens y sin balance: el salto sigue siendo el <br> del copy. */
+@media (max-width: 359px) { .dss-display { font-size: 12.8vw; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dss *, .dss *::before, .dss *::after { transition: none !important; animation: none !important; }
+}
+</style>
+
+{% schema %}
+{
+  "name": "DS — Since 1992",
+  "tag": "section",
+  "presets": [{ "name": "DS — Since 1992" }]
+}
+{% endschema %}

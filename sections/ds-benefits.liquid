@@ -1,0 +1,489 @@
+{% comment %}
+  DERMASWISS — SISTEMA LÁMINA · LÁMINA 02 de 03
+  sections/ds-benefits.liquid — prefijo .dsb-
+  Bilingüe (EN primario / ES) en un solo markup. Copy verbatim de copy.md.
+  Sin red externa, sin JS, sin dependencia del CSS del tema.
+{% endcomment %}
+{%- assign L = request.locale.iso_code -%}
+{%- assign root = routes.root_url | append: '/' | replace: '//', '/' -%}
+{%- comment -%} handles de las 3 láminas — verificar contra pages.json antes de publicar {%- endcomment -%}
+{%- assign h_p1 = 'since-1992' -%}
+{%- assign h_p3 = 'faq' -%}
+{%- assign u_cal = root | append: 'pages/monthly-calendar' -%}
+{%- assign u_reg = root | append: 'pages/registerform' -%}
+{%- assign u_con = root | append: 'pages/contact' -%}
+{%- assign u_p1 = root | append: 'pages/' | append: h_p1 -%}
+{%- assign u_p3 = root | append: 'pages/' | append: h_p3 -%}
+
+{%- if L == 'es' -%}
+
+  {%- assign cls_h1 = 'dsb-display dsb-display--long' -%}
+  {%- assign t_title = 'BENEFICIOS &mdash;<br>PENSADOS PARA TU<br>PR&Aacute;CTICA PROFESIONAL' -%}
+  {%- assign t_num_cap = 'BENEFICIOS' -%}
+
+  {%- assign t_b1_tag = 'CIENCIA COSM&Eacute;TICA SUIZA' -%}
+  {%- assign t_b1_t = 'F&oacute;rmulas en las que pod&eacute;s confiar' -%}
+  {%- assign t_b1_p = '<span class="dsb-leadin">Cada producto DermaSwiss se desarrolla bajo el rigor de la ciencia cosm&eacute;tica suiza,</span> con activos comprobados en concentraciones profesionales. En tu cabina, eso se traduce en resultados consistentes y predecibles que pod&eacute;s respaldar con cada cliente.' -%}
+
+  {%- assign t_b2_tag = 'L&Iacute;NEA PRO' -%}
+  {%- assign t_b2_t = 'Todo lo que necesita tu protocolo' -%}
+  {%- assign t_b2_p = 'Desde la preparaci&oacute;n hasta el tratamiento final, la L&iacute;nea Pro de DermaSwiss te da un sistema completo para dise&ntilde;ar y ejecutar protocolos faciales integrales, exclusivo para profesionales con licencia activa, para que tu expertise siga siendo la diferencia que tus clientes perciben.' -%}
+
+  {%- assign t_b3_tag = 'L&Iacute;NEA RETAIL' -%}
+  {%- assign t_b3_t = 'Una rutina en casa que extiende tu trabajo' -%}
+  {%- assign t_b3_p = 'La L&iacute;nea Retail comparte los mismos activos y concentraciones que tus tratamientos profesionales, permitiendo que tus clientes mantengan y aceleren su progreso en casa, siempre bajo tu gu&iacute;a y siempre volviendo a vos para el pr&oacute;ximo paso.' -%}
+
+  {%- assign t_b4_t = 'Un sistema, conocimiento sin l&iacute;mites' -%}
+  {%- assign t_b4_p = 'Tu crecimiento como profesional no tiene por qu&eacute; detenerse, ni tiene por qu&eacute; pasar en un solo lugar. El Skin Knowledge System te encuentra donde est&eacute;s:' -%}
+  {%- assign t_sks1 = 'C&aacute;psulas breves y &uacute;tiles sobre producto, t&eacute;cnica e ingredientes, listas para cuando necesites una respuesta r&aacute;pida.' -%}
+  {%- assign t_sks2 = 'DermaSwiss viaja hacia vos, con fechas en puntos de venta y distribuci&oacute;n en ciudades clave.' -%}
+  {%- assign t_sks3 = 'Sesiones exclusivas dentro de congresos profesionales, donde la ciencia se pone en escena.' -%}
+  {%- assign t_sks4 = 'Formaci&oacute;n presencial y estructurada con nuestros especialistas: niveles Initiation y Evolution dise&ntilde;ados para llevar tu t&eacute;cnica m&aacute;s lejos.' -%}
+  {%- assign t_sks5 = 'Una biblioteca completa on demand de seminarios, webinars y clases grabadas, disponible cuando est&eacute;s listo para aprender.' -%}
+
+  {%- assign t_b5_tag = '6&ndash;8 / A&Ntilde;O' -%}
+  {%- assign t_b5_t = 'Una comunidad que crece con vos' -%}
+  {%- assign t_b5_p = 'A trav&eacute;s de 6 a 8 congresos de la industria por a&ntilde;o en ciudades como Miami, Dallas, Orlando y Fort Lauderdale, te conect&aacute;s con una red de profesionales que comparten tus est&aacute;ndares, con demostraciones de protocolos en vivo y experiencia pr&aacute;ctica con los productos en cada encuentro.' -%}
+
+  {%- assign t_index = '&Iacute;NDICE' -%}
+  {%- assign t_i1 = 'Calendario Mensual' -%}
+  {%- assign t_i2 = 'Abrir cuenta Professional' -%}
+  {%- assign t_i3 = 'Contacto' -%}
+
+  {%- assign t_f1 = '01 &mdash; DESDE 1992' -%}
+  {%- assign t_f2 = '02 &mdash; BENEFICIOS' -%}
+  {%- assign t_f3 = '03 &mdash; FAQ' -%}
+  {%- assign t_foot = 'DERMASWISS PROFESSIONAL &middot; SUIZA 1992' -%}
+
+{%- else -%}
+
+  {%- assign cls_h1 = 'dsb-display' -%}
+  {%- assign t_title = 'BENEFITS &mdash;<br>BUILT FOR YOUR PRACTICE' -%}
+  {%- assign t_num_cap = 'BENEFITS' -%}
+
+  {%- assign t_b1_tag = 'SWISS COSMETIC SCIENCE' -%}
+  {%- assign t_b1_t = 'Formulations You Can Rely On' -%}
+  {%- assign t_b1_p = '<span class="dsb-leadin">Every DermaSwiss product is developed under the discipline of Swiss cosmetic science,</span> with proven active ingredients at professional-grade concentrations. In your cabin, that means consistent, predictable results you can stand behind with every client.' -%}
+
+  {%- assign t_b2_tag = 'PRO LINE' -%}
+  {%- assign t_b2_t = 'Everything Your Protocol Needs' -%}
+  {%- assign t_b2_p = 'From preparation to finishing treatment, the DermaSwiss Pro Line gives you a complete system to design and execute full facial protocols &mdash; exclusive to licensed professionals, so your expertise is always the difference your clients feel.' -%}
+
+  {%- assign t_b3_tag = 'RETAIL LINE' -%}
+  {%- assign t_b3_t = 'A Home Routine That Extends Your Work' -%}
+  {%- assign t_b3_p = 'The Retail Line shares the same active ingredients and concentrations as your professional treatments, letting your clients maintain and accelerate their progress at home &mdash; under your guidance, and always coming back to you for the next step.' -%}
+
+  {%- assign t_b4_t = 'One System, Endless Knowledge' -%}
+  {%- assign t_b4_p = 'Your growth as a professional never has to stop, and it doesn&rsquo;t have to happen in just one place. The Skin Knowledge System meets you wherever you are:' -%}
+  {%- assign t_sks1 = 'Quick, useful video capsules on product, technique, and ingredients, ready whenever you need a fast answer.' -%}
+  {%- assign t_sks2 = 'DermaSwiss travels to you, with dates at points of sale and distribution across key cities.' -%}
+  {%- assign t_sks3 = 'Exclusive sessions inside professional congresses, where science takes the spotlight.' -%}
+  {%- assign t_sks4 = 'Structured, in-person training with our specialists &mdash; Initiation and Evolution levels designed to take your technical skill further.' -%}
+  {%- assign t_sks5 = 'A full on-demand library of recorded seminars, webinars, and classes, available whenever you&rsquo;re ready to learn.' -%}
+
+  {%- assign t_b5_tag = '6&ndash;8 / YEAR' -%}
+  {%- assign t_b5_t = 'A Community That Grows With You' -%}
+  {%- assign t_b5_p = 'Through 6 to 8 industry congresses each year across cities like Miami, Dallas, Orlando, and Fort Lauderdale, you connect with a network of professionals who share your standards &mdash; with live protocol demos and hands-on product experience every time.' -%}
+
+  {%- assign t_index = 'INDEX' -%}
+  {%- assign t_i1 = 'Monthly Calendar' -%}
+  {%- assign t_i2 = 'Open a Professional account' -%}
+  {%- assign t_i3 = 'Contact' -%}
+
+  {%- assign t_f1 = '01 &mdash; SINCE 1992' -%}
+  {%- assign t_f2 = '02 &mdash; BENEFITS' -%}
+  {%- assign t_f3 = '03 &mdash; FAQ' -%}
+  {%- assign t_foot = 'DERMASWISS PROFESSIONAL &middot; SWITZERLAND 1992' -%}
+
+{%- endif -%}
+
+<section class="dsb">
+  <div class="dsb-wrap">
+
+    <!-- ── MASTHEAD ────────────────────────────────────────────────── -->
+    <header class="dsb-masthead dsb-row">
+      <div class="dsb-rail">
+        <p class="dsb-nano">DERMASWISSPRO.COM</p>
+        <p class="dsb-nano">PLATE 02 / 03</p>
+      </div>
+      <div class="dsb-numeral-col">
+        <p class="dsb-numeral">05</p>
+        <p class="dsb-micro">{{ t_num_cap }}</p>
+      </div>
+      <div class="dsb-axis">
+        <h1 class="{{ cls_h1 }}">{{ t_title }}</h1>
+      </div>
+      <div class="dsb-redrule" aria-hidden="true"></div>
+    </header>
+
+    <!-- ── 01 ──────────────────────────────────────────────────────── -->
+    <div class="dsb-block dsb-row">
+      <div class="dsb-rail">
+        <span class="dsb-tick" aria-hidden="true"></span>
+        <p class="dsb-micro dsb-micro--red">01</p>
+        <p class="dsb-micro dsb-rail-data">{{ t_b1_tag }}</p>
+      </div>
+      <div class="dsb-field-a">
+        <h2 class="dsb-h2">{{ t_b1_t }}</h2>
+      </div>
+      <div class="dsb-field-b">
+        <p class="dsb-p">{{ t_b1_p }}</p>
+      </div>
+    </div>
+
+    <!-- ── 02 ──────────────────────────────────────────────────────── -->
+    <div class="dsb-block dsb-row">
+      <div class="dsb-rail">
+        <span class="dsb-tick" aria-hidden="true"></span>
+        <p class="dsb-micro dsb-micro--red">02</p>
+        <p class="dsb-micro dsb-rail-data">{{ t_b2_tag }}</p>
+      </div>
+      <div class="dsb-field-a">
+        <h2 class="dsb-h2">{{ t_b2_t }}</h2>
+      </div>
+      <div class="dsb-field-b">
+        <p class="dsb-p">{{ t_b2_p }}</p>
+      </div>
+    </div>
+
+    <!-- ── 03 ──────────────────────────────────────────────────────── -->
+    <div class="dsb-block dsb-row">
+      <div class="dsb-rail">
+        <span class="dsb-tick" aria-hidden="true"></span>
+        <p class="dsb-micro dsb-micro--red">03</p>
+        <p class="dsb-micro dsb-rail-data">{{ t_b3_tag }}</p>
+      </div>
+      <div class="dsb-field-a">
+        <h2 class="dsb-h2">{{ t_b3_t }}</h2>
+      </div>
+      <div class="dsb-field-b">
+        <p class="dsb-p">{{ t_b3_p }}</p>
+      </div>
+    </div>
+
+    <!-- ── 04 · SKIN KNOWLEDGE SYSTEM · PLANO ROJO ──────────────────── -->
+    <div class="dsb-block dsb-block--plane dsb-row">
+      <div class="dsb-plane dsb-row">
+        <div class="dsb-rail">
+          <span class="dsb-tick" aria-hidden="true"></span>
+          <p class="dsb-micro dsb-micro--rev">04</p>
+        </div>
+        <div class="dsb-field-a">
+          <h2 class="dsb-h2">{{ t_b4_t }}</h2>
+        </div>
+        <div class="dsb-field-b">
+          <p class="dsb-p">{{ t_b4_p }}</p>
+        </div>
+        <ol class="dsb-sks">
+          <li>
+            <span class="dsb-sks-n dsb-micro dsb-micro--rev">4.1</span>
+            <div class="dsb-sks-body"><h3 class="dsb-h3">Bites</h3> <span class="dsb-sks-dash" aria-hidden="true">&mdash;</span> <p class="dsb-p-sm">{{ t_sks1 }}</p></div>
+          </li>
+          <li>
+            <span class="dsb-sks-n dsb-micro dsb-micro--rev">4.2</span>
+            <div class="dsb-sks-body"><h3 class="dsb-h3">Tour</h3> <span class="dsb-sks-dash" aria-hidden="true">&mdash;</span> <p class="dsb-p-sm">{{ t_sks2 }}</p></div>
+          </li>
+          <li>
+            <span class="dsb-sks-n dsb-micro dsb-micro--rev">4.3</span>
+            <div class="dsb-sks-body"><h3 class="dsb-h3">Stage</h3> <span class="dsb-sks-dash" aria-hidden="true">&mdash;</span> <p class="dsb-p-sm">{{ t_sks3 }}</p></div>
+          </li>
+          <li>
+            <span class="dsb-sks-n dsb-micro dsb-micro--rev">4.4</span>
+            <div class="dsb-sks-body"><h3 class="dsb-h3">Academy</h3> <span class="dsb-sks-dash" aria-hidden="true">&mdash;</span> <p class="dsb-p-sm">{{ t_sks4 }}</p></div>
+          </li>
+          <li>
+            <span class="dsb-sks-n dsb-micro dsb-micro--rev">4.5</span>
+            <div class="dsb-sks-body"><h3 class="dsb-h3">Stream</h3> <span class="dsb-sks-dash" aria-hidden="true">&mdash;</span> <p class="dsb-p-sm">{{ t_sks5 }}</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ── 05 ──────────────────────────────────────────────────────── -->
+    <div class="dsb-block dsb-row">
+      <div class="dsb-rail">
+        <span class="dsb-tick" aria-hidden="true"></span>
+        <p class="dsb-micro dsb-micro--red">05</p>
+        <p class="dsb-micro dsb-micro--red dsb-rail-data">{{ t_b5_tag }}</p>
+        <p class="dsb-micro dsb-rail-cities">MIAMI<br>DALLAS<br>ORLANDO<br>FORT LAUDERDALE</p>
+      </div>
+      <div class="dsb-field-a">
+        <h2 class="dsb-h2">{{ t_b5_t }}</h2>
+      </div>
+      <div class="dsb-field-b">
+        <p class="dsb-p">{{ t_b5_p }}</p>
+      </div>
+    </div>
+
+    <!-- ── ÍNDICE DE CIERRE ─────────────────────────────────────────── -->
+    <div class="dsb-block dsb-row">
+      <div class="dsb-rail">
+        <p class="dsb-micro">{{ t_index }}</p>
+      </div>
+      <div class="dsb-axis">
+        <ol class="dsb-index">
+          <li>
+            <a class="dsb-index-row" href="{{ u_cal }}">
+              <span class="dsb-micro dsb-micro--red">01</span>
+              <span class="dsb-h3">{{ t_i1 }}</span>
+              <span class="dsb-dots" aria-hidden="true"></span>
+              <span class="dsb-nano" aria-hidden="true">{{ u_cal | upcase }}</span>
+            </a>
+          </li>
+          <li>
+            <a class="dsb-index-row" href="{{ u_reg }}">
+              <span class="dsb-micro dsb-micro--red">02</span>
+              <span class="dsb-h3">{{ t_i2 }}</span>
+              <span class="dsb-dots" aria-hidden="true"></span>
+              <span class="dsb-nano" aria-hidden="true">{{ u_reg | upcase }}</span>
+            </a>
+          </li>
+          <li>
+            <a class="dsb-index-row" href="{{ u_con }}">
+              <span class="dsb-micro dsb-micro--red">03</span>
+              <span class="dsb-h3">{{ t_i3 }}</span>
+              <span class="dsb-dots" aria-hidden="true"></span>
+              <span class="dsb-nano" aria-hidden="true">{{ u_con | upcase }}</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ── FOLIO ───────────────────────────────────────────────────── -->
+    <footer class="dsb-foot">
+      <div class="dsb-folio-rule" aria-hidden="true"></div>
+      <p class="dsb-folio">
+        <a class="dsb-nano dsb-folio-item" href="{{ u_p1 }}">{{ t_f1 }}</a>
+        <span class="dsb-nano dsb-folio-item is-current" aria-current="page">{{ t_f2 }}</span>
+        <a class="dsb-nano dsb-folio-item" href="{{ u_p3 }}">{{ t_f3 }}</a>
+      </p>
+      <p class="dsb-nano dsb-foot-sig">{{ t_foot }}</p>
+    </footer>
+
+  </div>
+</section>
+
+<style>
+/* =========================================================================
+   DERMASWISS — SISTEMA LÁMINA · bloque de tokens (lámina 02)
+   TRAMPA LIQUID: nunca dos llaves de apertura adyacentes.
+   ========================================================================= */
+.dsb {
+  --ds-red:       #db0032;
+  --ds-red-deep:  #a80028;
+  --ds-ink:       #1a1c21;
+  --ds-stone:     #6d6a67;
+  --ds-paper:     #fdfbf9;
+  --ds-line:      #ece5df;
+  --ds-line-ink:  rgba(26, 28, 33, .16);
+  --ds-line-rev:  rgba(255, 255, 255, .30);
+
+  --ds-sans: var(--font-heading-family, 'DM Sans', system-ui, sans-serif);
+  --ds-text: var(--font-body-family, 'DM Sans', system-ui, sans-serif);
+  --ds-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --ds-w-reg: 400;
+  --ds-w-bold: 700;
+
+  --ds-max: 1280px;
+  --ds-pad: clamp(20px, 4.5vw, 72px);
+  --ds-gap: clamp(14px, 1.7vw, 26px);
+
+  --ds-block: clamp(56px, 7.5vw, 112px);
+  --ds-stack: clamp(20px, 2.4vw, 34px);
+  --ds-s1: 8px;
+  --ds-s2: 16px;
+  --ds-s3: 24px;
+  --ds-s4: 40px;
+
+  --ds-step: 0px;
+
+  --ds-fs-display: clamp(44px, 8.6vw, 112px);
+  --ds-fs-numeral: clamp(64px, 13vw, 188px);
+  --ds-fs-h2:      clamp(24px, 2.9vw, 38px);
+  --ds-fs-h3:      clamp(19px, 2.1vw, 26px);
+  --ds-fs-thesis:  clamp(20px, 2.4vw, 32px);
+  --ds-fs-lead:    clamp(18px, 1.6vw, 22px);
+  --ds-fs-body:    clamp(15.5px, 1.05vw, 17px);
+  --ds-fs-micro:   12px;
+  --ds-fs-nano:    11px;
+
+  --ds-rule:     1px solid var(--ds-line);
+  --ds-rule-ink: 1px solid var(--ds-line-ink);
+  --ds-rule-red: 2px solid var(--ds-red);
+
+  background: var(--ds-paper);
+  color: var(--ds-ink);
+  font-family: var(--ds-text);
+  font-size: var(--ds-fs-body);
+  font-weight: var(--ds-w-reg);
+  line-height: 1.62;
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-font-smoothing: antialiased;
+  padding-block: clamp(40px, 6vw, 88px) clamp(48px, 7vw, 104px);
+  display: block;
+}
+
+/* prohibiciones duras del sistema, declaradas una vez */
+.dsb *,
+.dsb *::before,
+.dsb *::after { box-sizing: border-box; }
+.dsb * { min-width: 0; border-radius: 0; box-shadow: none; text-align: left; }
+.dsb :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; }
+.dsb :where(h1, h2, h3) { font-family: var(--ds-sans); }
+.dsb p { overflow-wrap: break-word; }
+.dsb ol, .dsb ul { list-style: none; padding: 0; }
+
+/* ── escala tipográfica ─────────────────────────────────────────────── */
+.dsb-display { font-family: var(--ds-sans); font-size: var(--ds-fs-display); font-weight: var(--ds-w-reg); line-height: .88; letter-spacing: -.022em; text-transform: uppercase; overflow-wrap: break-word; }
+.dsb-display--long { font-size: clamp(38px, 7.4vw, 92px); line-height: .90; }
+.dsb-numeral { font-family: var(--ds-sans); font-size: var(--ds-fs-numeral); font-weight: var(--ds-w-reg); line-height: .78; letter-spacing: -.05em; margin-bottom: -.08em; font-variant-numeric: tabular-nums; }
+.dsb-h2 { font-size: var(--ds-fs-h2); font-weight: var(--ds-w-bold); line-height: 1.04; letter-spacing: -.025em; }
+.dsb-h3 { font-size: var(--ds-fs-h3); font-weight: var(--ds-w-bold); line-height: 1.18; letter-spacing: -.015em; }
+.dsb-lead { font-size: var(--ds-fs-lead); line-height: 1.46; letter-spacing: -.008em; max-width: 46ch; }
+.dsb-p { font-size: var(--ds-fs-body); line-height: 1.62; max-width: 62ch; }
+.dsb-p + .dsb-p { margin-top: var(--ds-s2); }
+.dsb-p-sm { font-size: clamp(15px, .95vw, 16px); line-height: 1.55; color: var(--ds-stone); }
+.dsb-micro { font-family: var(--ds-mono); font-size: var(--ds-fs-micro); font-weight: var(--ds-w-reg); line-height: 1.25; letter-spacing: .06em; text-transform: uppercase; color: var(--ds-stone); }
+.dsb-micro--red { color: var(--ds-red); }
+.dsb-micro--rev { color: #fff; }
+.dsb-nano { font-family: var(--ds-mono); font-size: var(--ds-fs-nano); font-weight: var(--ds-w-reg); line-height: 1.35; letter-spacing: .06em; text-transform: uppercase; color: var(--ds-stone); }
+.dsb-leadin { font-weight: var(--ds-w-bold); text-transform: uppercase; letter-spacing: .015em; }
+
+/* ── rejilla ────────────────────────────────────────────────────────── */
+.dsb-wrap { max-width: var(--ds-max); margin-inline: auto; padding-inline: var(--ds-pad); }
+.dsb-row { display: grid; column-gap: var(--ds-gap); row-gap: var(--ds-s2); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dsb-rail,
+.dsb-axis,
+.dsb-field-a,
+.dsb-field-b,
+.dsb-lead-col,
+.dsb-numeral-col { grid-column: 1 / 5; }
+
+/* ── ritmo vertical: el aire va en los HIJOS del bloque ─────────────── */
+.dsb-block { border-top: var(--ds-rule); }
+.dsb-block > * { padding-block: var(--ds-block); }
+.dsb-masthead { row-gap: var(--ds-stack); padding-block: 0 var(--ds-block); }
+/* El aire en los hijos SOLO funciona a >=960px, donde canaleta / campo A / campo B
+   comparten fila. Por debajo se apilan y el padding se multiplica por 2 o por 3
+   (a 320px eran 336px de vacio dentro de un mismo bloque, y a 768px separaba el h2
+   de su propio parrafo con ~150px). Debajo de 960px el aire lo pone el bloque. */
+@media (max-width: 959px) { .dsb-block { padding-block: var(--ds-block); } }
+@media (max-width: 959px) { .dsb-block > * { padding-block: 0; } }
+@media (max-width: 959px) { .dsb-block--plane { padding-block: 0; } }
+
+/* ── canaleta ───────────────────────────────────────────────────────── */
+.dsb-rail > * + * { margin-top: var(--ds-s1); }
+.dsb-tick { display: block; width: 100%; max-width: 48px; height: 2px; background: var(--ds-red); margin-bottom: 14px; }
+.dsb-rail-data { margin-top: var(--ds-s4); }
+.dsb-rail-cities { margin-top: var(--ds-s4); }
+@media (max-width: 599px) { .dsb-tick { max-width: none; } }
+
+/* ── numeral contrapeso ─────────────────────────────────────────────── */
+.dsb-numeral-col { text-align: right; }
+.dsb-numeral-col .dsb-numeral,
+.dsb-numeral-col .dsb-micro { text-align: right; }
+
+/* ── regla roja del masthead ────────────────────────────────────────── */
+.dsb-redrule { grid-column: 1 / 5; height: 2px; background: var(--ds-red); }
+
+/* ── enlaces ────────────────────────────────────────────────────────── */
+.dsb a { color: var(--ds-ink); text-decoration: none; box-shadow: inset 0 -1px 0 var(--ds-red); transition: box-shadow .12s linear, color .12s linear, background-color .12s linear; }
+.dsb a:hover { color: var(--ds-red-deep); box-shadow: inset 0 -2px 0 var(--ds-red-deep); }
+.dsb a:focus-visible { outline: 2px solid var(--ds-red); outline-offset: 3px; }
+
+/* ── plano rojo ─────────────────────────────────────────────────────── */
+.dsb-plane { grid-column: 1 / -1; margin-inline: calc(-1 * var(--ds-pad)); background: var(--ds-red); color: #fff; row-gap: var(--ds-s3); }
+.dsb-block > .dsb-plane { padding: clamp(48px, 6vw, 96px) var(--ds-pad); }
+.dsb-plane .dsb-h2,
+.dsb-plane .dsb-h3,
+.dsb-plane .dsb-p,
+.dsb-plane .dsb-p-sm,
+.dsb-plane .dsb-sks-dash { color: #fff; }
+.dsb-plane .dsb-tick { background: rgba(255, 255, 255, .6); }
+.dsb-plane .dsb-axis,
+.dsb-plane .dsb-field-a,
+.dsb-plane .dsb-sks { border-left-color: var(--ds-line-rev); }
+
+/* ── la escalera: Skin Knowledge System ─────────────────────────────── */
+.dsb-sks { grid-column: 1 / 5; padding-top: var(--ds-s3); }
+.dsb-sks li { border-top: 1px solid var(--ds-line-rev); padding-block: 20px; }
+.dsb-sks li:nth-child(1) { padding-left: 0; }
+.dsb-sks li:nth-child(2) { padding-left: var(--ds-step); }
+.dsb-sks li:nth-child(3) { padding-left: calc(var(--ds-step) * 2); }
+.dsb-sks li:nth-child(4) { padding-left: calc(var(--ds-step) * 3); }
+.dsb-sks li:nth-child(5) { padding-left: calc(var(--ds-step) * 4); }
+.dsb-sks-n { display: block; margin-bottom: var(--ds-s1); }
+.dsb-sks-body { line-height: 1.5; }
+.dsb-sks-body .dsb-h3 { display: inline; line-height: 1; }
+.dsb-sks-body .dsb-p-sm { display: inline; }
+.dsb-sks-dash { font-family: var(--ds-mono); }
+
+/* ── índice de cierre ───────────────────────────────────────────────── */
+.dsb a.dsb-index-row { display: grid; grid-template-columns: 3em minmax(0, 1fr); align-items: baseline; column-gap: var(--ds-gap); row-gap: 4px; border-top: var(--ds-rule); padding-block: 22px; box-shadow: none; }
+.dsb a.dsb-index-row:hover { background: var(--ds-red); color: #fff; box-shadow: none; }
+.dsb a.dsb-index-row:hover .dsb-micro,
+.dsb a.dsb-index-row:hover .dsb-nano { color: #fff; }
+.dsb a.dsb-index-row:hover .dsb-dots { border-bottom-color: rgba(255, 255, 255, .5); }
+.dsb-dots { flex: 1 1 auto; border-bottom: 1px dotted var(--ds-line-ink); transform: translateY(-.28em); display: none; }
+.dsb-index-row > .dsb-nano { display: none; }
+
+/* ── folio ──────────────────────────────────────────────────────────── */
+.dsb-foot { padding-top: var(--ds-block); }
+.dsb-folio-rule { height: 8px; border-top: 1px solid var(--ds-line-ink); background-image: repeating-linear-gradient(to right, var(--ds-line-ink) 0 1px, transparent 1px 48px); background-size: 48px 4px; background-repeat: repeat-x; margin-bottom: 14px; }
+.dsb-folio { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.dsb-folio .is-current { color: var(--ds-red); }
+.dsb-folio a { color: var(--ds-stone); box-shadow: none; }
+.dsb-folio a:hover { color: var(--ds-ink); box-shadow: inset 0 -1px 0 var(--ds-red); }
+.dsb-foot-sig { margin-top: 6px; }
+
+/* =========================================================================
+   TABLET — 600px a 959px · 8 columnas
+   ========================================================================= */
+@media (min-width: 600px) { .dsb { --ds-step: 12px; } }
+@media (min-width: 600px) { .dsb-row { grid-template-columns: repeat(8, minmax(0, 1fr)); row-gap: var(--ds-stack); } }
+@media (min-width: 600px) { .dsb-rail { grid-column: 1 / 3; } }
+@media (min-width: 600px) { .dsb-axis, .dsb-field-a, .dsb-field-b, .dsb-lead-col, .dsb-numeral-col, .dsb-sks { grid-column: 3 / 9; } }
+/* Entre 600 y 959 el campo A y el campo B se apilan en la misma columna (3/9):
+   si el eje solo lo lleva el campo A, el h2 queda indentado var(--ds-gap) respecto
+   de su propio parrafo. Aqui el campo B toma el mismo eje para que el borde
+   izquierdo coincida; a partir de 960 se resetea porque pasa a la columna 8/13. */
+@media (min-width: 600px) { .dsb-block .dsb-axis, .dsb-block .dsb-field-a, .dsb-block .dsb-field-b, .dsb-block .dsb-sks { border-left: var(--ds-rule); padding-left: var(--ds-gap); } }
+@media (min-width: 600px) { .dsb-redrule { grid-column: 3 / 5; } }
+@media (min-width: 600px) { .dsb a.dsb-index-row { grid-template-columns: 3.4em auto minmax(24px, 1fr) auto; } }
+@media (min-width: 600px) { .dsb-plane .dsb-axis, .dsb-plane .dsb-field-a, .dsb-plane .dsb-field-b, .dsb-plane .dsb-sks { border-left-color: var(--ds-line-rev); } }
+@media (min-width: 600px) { .dsb-dots, .dsb-index-row > .dsb-nano { display: block; } }
+@media (min-width: 600px) { .dsb-sks li { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); column-gap: var(--ds-gap); align-items: baseline; } }
+@media (min-width: 600px) { .dsb-sks-n { margin-bottom: 0; } }
+
+/* =========================================================================
+   DESKTOP — desde 960px · 12 columnas · la composición real
+   ========================================================================= */
+@media (min-width: 960px) { .dsb { --ds-step: 22px; } }
+@media (min-width: 960px) { .dsb-row { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .dsb-rail { grid-column: 1 / 4; } }
+@media (min-width: 960px) { .dsb-axis, .dsb-sks { grid-column: 4 / 13; } }
+@media (min-width: 960px) { .dsb-field-a { grid-column: 4 / 8; } }
+@media (min-width: 960px) { .dsb-field-b { grid-column: 8 / 13; } }
+@media (min-width: 960px) { .dsb-block .dsb-field-b { border-left: 0; padding-left: 0; } }
+@media (min-width: 960px) { .dsb-lead-col { grid-column: 4 / 10; } }
+@media (min-width: 960px) { .dsb-numeral-col { grid-column: 9 / 13; } }
+@media (min-width: 960px) { .dsb-redrule { grid-column: 4 / 6; } }
+@media (min-width: 960px) { .dsb-plane { row-gap: 0; } }
+@media (min-width: 960px) { .dsb-plane .dsb-sks { padding-top: var(--ds-stack); } }
+
+@media (min-width: 1200px) { .dsb { --ds-step: 36px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dsb *, .dsb *::before, .dsb *::after { transition: none !important; animation: none !important; }
+}
+</style>
+
+{% schema %}
+{
+  "name": "DS — Benefits",
+  "tag": "section",
+  "presets": [{ "name": "DS — Benefits" }]
+}
+{% endschema %}

@@ -1,0 +1,712 @@
+{%- comment -%}
+  DERMASWISS &mdash; SISTEMA L&Aacute;MINA · L&Aacute;MINA 03 / 03 · FAQ
+  Secci&oacute;n autocontenida: markup + CSS scopeado en .dsf- + SVG inline. Sin JS.
+  Biling&uuml;e en un solo markup: todo el texto entra por assign/capture.
+{%- endcomment -%}
+
+{%- assign L = request.locale.iso_code -%}
+{%- assign root = routes.root_url | append: '/' | replace: '//', '/' -%}
+
+{%- comment -%} handles de las 3 l&aacute;minas &mdash; verificar contra pages.json antes de publicar {%- endcomment -%}
+{%- assign h_p1 = 'since-1992' -%}
+{%- assign h_p2 = 'pro-benefits-1' -%}
+{%- assign h_p3 = 'faq' -%}
+
+{%- assign u_cal = root | append: 'pages/monthly-calendar' -%}
+{%- assign u_reg = root | append: 'pages/registerform' -%}
+{%- assign u_con = root | append: 'pages/contact' -%}
+{%- assign u_p1  = root | append: 'pages/' | append: h_p1 -%}
+{%- assign u_p2  = root | append: 'pages/' | append: h_p2 -%}
+
+{%- if L == 'es' -%}
+
+  {%- assign t_title      = 'PREGUNTAS<br>FRECUENTES' -%}
+  {%- assign t_num_cap    = 'PREGUNTAS' -%}
+  {%- assign t_index      = '&Iacute;NDICE' -%}
+
+  {%- assign t_gA = 'Cuenta y Compras' -%}
+  {%- assign t_gB = 'Calendario Educativo' -%}
+  {%- assign t_gC = 'Experiencia en la Web' -%}
+
+  {%- assign t_q1 = '&iquest;Qui&eacute;n puede comprar productos de la L&iacute;nea Pro de DermaSwiss?' -%}
+  {%- assign t_q2 = '&iquest;C&oacute;mo abro una cuenta DermaSwiss Professional?' -%}
+  {%- assign t_q3 = '&iquest;Puedo comprar la L&iacute;nea Retail sin una cuenta profesional?' -%}
+  {%- assign t_q4 = '&iquest;Cu&aacute;nto tiempo demora la verificaci&oacute;n de mi cuenta?' -%}
+  {%- assign t_q5 = '&iquest;C&oacute;mo me entero de los eventos educativos cerca de m&iacute;?' -%}
+  {%- assign t_q6 = '&iquest;Necesito inscribirme con anticipaci&oacute;n a los eventos?' -%}
+  {%- assign t_q7 = '&iquest;Necesito una cuenta para navegar la web?' -%}
+  {%- assign t_q8 = 'Tengo problemas para iniciar sesi&oacute;n en mi cuenta. &iquest;Con qui&eacute;n puedo comunicarme?' -%}
+
+  {%- capture t_a1 -%}<span class="dsf-leadin">La L&iacute;nea Pro es exclusiva para profesionales de la est&eacute;tica con licencia activa y una cuenta DermaSwiss Professional habilitada.</span> Esto garantiza que nuestras f&oacute;rmulas de grado profesional sean utilizadas correctamente y por quienes est&aacute;n capacitados para aplicarlas.{%- endcapture -%}
+  {%- capture t_a2 -%}Pod&eacute;s <a href="{{ u_reg }}">solicitar acceso desde nuestra web</a>, enviando tu licencia profesional y los datos de tu pr&aacute;ctica. Una vez verificada tu informaci&oacute;n, recibir&aacute;s tus credenciales para navegar y comprar dentro del cat&aacute;logo Pro.{%- endcapture -%}
+  {%- capture t_a3 -%}La L&iacute;nea Retail est&aacute; pensada para ser recomendada y guiada por un profesional, por lo que las compras se gestionan a trav&eacute;s de tu cuenta DermaSwiss para tus clientes, manteniendo conectada la experiencia entre el tratamiento en cabina y la rutina en casa.{%- endcapture -%}
+  {%- capture t_a4 -%}La verificaci&oacute;n suele completarse dentro de los primeros d&iacute;as h&aacute;biles luego de enviar tu licencia y tus datos.{%- endcapture -%}
+  {%- capture t_a5 -%}Ingres&aacute; a la pesta&ntilde;a de <a href="{{ u_cal }}">Calendario Mensual</a> en nuestra web para ver todas las fechas educativas de DERMASWISS.{%- endcapture -%}
+  {%- capture t_a6 -%}S&iacute;, la mayor&iacute;a de las sesiones de Tour, Stage y Academy requieren inscripci&oacute;n previa por cupo limitado. Vas a encontrar el link de inscripci&oacute;n directamente en cada evento publicado.{%- endcapture -%}
+  {%- capture t_a7 -%}No. Pod&eacute;s explorar nuestra marca, productos y propuesta educativa sin iniciar sesi&oacute;n. La cuenta solo es necesaria para comprar productos de la L&iacute;nea Pro o inscribirte en ciertas sesiones educativas.{%- endcapture -%}
+  {%- capture t_a8 -%}Nuestro equipo de soporte est&aacute; disponible para ayudarte con problemas de acceso o de cuenta. Pod&eacute;s contactarnos a trav&eacute;s de la <a href="{{ u_con }}">secci&oacute;n de contacto de la web</a>.{%- endcapture -%}
+
+  {%- assign t_i1 = 'Calendario Mensual' -%}
+  {%- assign t_i2 = 'Abrir cuenta Professional' -%}
+  {%- assign t_i3 = 'Contacto' -%}
+
+  {%- assign t_f1 = '01 &mdash; DESDE 1992' -%}
+  {%- assign t_f2 = '02 &mdash; BENEFICIOS' -%}
+  {%- assign t_f3 = '03 &mdash; FAQ' -%}
+  {%- assign t_imprint = 'DERMASWISS PROFESSIONAL &middot; SUIZA 1992' -%}
+
+{%- else -%}
+
+  {%- assign t_title      = 'FREQUENTLY ASKED<br>QUESTIONS' -%}
+  {%- assign t_num_cap    = 'QUESTIONS' -%}
+  {%- assign t_index      = 'INDEX' -%}
+
+  {%- assign t_gA = 'Account &amp; Purchasing' -%}
+  {%- assign t_gB = 'Educational Calendar' -%}
+  {%- assign t_gC = 'Website Experience' -%}
+
+  {%- assign t_q1 = 'Who can purchase DermaSwiss Pro products?' -%}
+  {%- assign t_q2 = 'How do I open a DermaSwiss Professional account?' -%}
+  {%- assign t_q3 = 'Can I purchase the Retail Line without a professional account?' -%}
+  {%- assign t_q4 = 'How long does account verification take?' -%}
+  {%- assign t_q5 = 'How do I find out about educational events near me?' -%}
+  {%- assign t_q6 = 'Do I need to register in advance for events?' -%}
+  {%- assign t_q7 = 'Do I need an account to browse the website?' -%}
+  {%- assign t_q8 = 'I&rsquo;m having trouble logging into my account. Who can I contact?' -%}
+
+  {%- capture t_a1 -%}<span class="dsf-leadin">The Pro Line is exclusive to licensed aesthetic professionals with an active DermaSwiss Professional account.</span> This ensures our professional-grade formulations are used correctly and by those trained to apply them.{%- endcapture -%}
+  {%- capture t_a2 -%}You can <a href="{{ u_reg }}">request access through our website</a> by submitting your professional license and practice information. Once verified, you&rsquo;ll receive login credentials to browse and purchase from the Pro catalog.{%- endcapture -%}
+  {%- capture t_a3 -%}The Retail Line is designed to be recommended and guided by a professional, so purchases are managed through your DermaSwiss account for your clients &mdash; keeping the treatment-to-home experience connected to your care.{%- endcapture -%}
+  {%- capture t_a4 -%}Verification is typically completed within a few business days once your license and information are submitted.{%- endcapture -%}
+  {%- capture t_a5 -%}Visit the <a href="{{ u_cal }}">Monthly Calendar</a> tab on our website to see all Tour dates, Stage sessions at upcoming congresses, and Academy training by city.{%- endcapture -%}
+  {%- capture t_a6 -%}Yes &mdash; most Tour, Stage, and Academy sessions require advance registration because seating is limited. You&rsquo;ll find the registration link directly on each published event.{%- endcapture -%}
+  {%- capture t_a7 -%}No &mdash; you can explore our brand, products, and educational offerings without logging in. An account is only required to purchase Pro Line products or register for certain educational sessions.{%- endcapture -%}
+  {%- capture t_a8 -%}Our support team is available to help with login or account issues &mdash; you can reach out through the <a href="{{ u_con }}">contact section of the website</a> for assistance.{%- endcapture -%}
+
+  {%- assign t_i1 = 'Monthly Calendar' -%}
+  {%- assign t_i2 = 'Open a Professional account' -%}
+  {%- assign t_i3 = 'Contact' -%}
+
+  {%- assign t_f1 = '01 &mdash; SINCE 1992' -%}
+  {%- assign t_f2 = '02 &mdash; BENEFITS' -%}
+  {%- assign t_f3 = '03 &mdash; FAQ' -%}
+  {%- assign t_imprint = 'DERMASWISS PROFESSIONAL &middot; SWITZERLAND 1992' -%}
+
+{%- endif -%}
+
+<section class="dsf">
+  <div class="dsf-wrap">
+
+    <!-- ── MASTHEAD ─────────────────────────────────────────────────────── -->
+    <header class="dsf-masthead dsf-row">
+      <div class="dsf-rail">
+        <p class="dsf-nano">DERMASWISSPRO.COM</p>
+        <p class="dsf-nano">PLATE 03 / 03</p>
+      </div>
+      <div class="dsf-numeral-col">
+        <p class="dsf-numeral">08</p>
+        <p class="dsf-micro">{{ t_num_cap }}</p>
+      </div>
+      <div class="dsf-axis">
+        <h1 class="dsf-display">{{ t_title }}</h1>
+        <span class="dsf-redrule" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <!-- ── GRUPO A ──────────────────────────────────────────────────────── -->
+    <div class="dsf-group-head dsf-row" id="dsf-group-a">
+      <div class="dsf-rail"><p class="dsf-micro dsf-micro--red">A</p></div>
+      <div class="dsf-field-a"><h2 class="dsf-h2">{{ t_gA }}</h2></div>
+    </div>
+
+    <div class="dsf-list">
+
+      <details class="dsf-q-row">
+        <summary>
+          <span class="dsf-n dsf-micro">01</span>
+          <h3 class="dsf-h3">{{ t_q1 }}</h3>
+          <span class="dsf-mark" aria-hidden="true">
+            <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h14"/><path class="v" d="M7 0v14"/></svg>
+          </span>
+        </summary>
+        <div class="dsf-a dsf-row"><div class="dsf-a-col"><p class="dsf-p">{{ t_a1 }}</p></div></div>
+      </details>
+
+      <details class="dsf-q-row">
+        <summary>
+          <span class="dsf-n dsf-micro">02</span>
+          <h3 class="dsf-h3">{{ t_q2 }}</h3>
+          <span class="dsf-mark" aria-hidden="true">
+            <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h14"/><path class="v" d="M7 0v14"/></svg>
+          </span>
+        </summary>
+        <div class="dsf-a dsf-row"><div class="dsf-a-col"><p class="dsf-p">{{ t_a2 }}</p></div></div>
+      </details>
+
+      <details class="dsf-q-row">
+        <summary>
+          <span class="dsf-n dsf-micro">03</span>
+          <h3 class="dsf-h3">{{ t_q3 }}</h3>
+          <span class="dsf-mark" aria-hidden="true">
+            <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h14"/><path class="v" d="M7 0v14"/></svg>
+          </span>
+        </summary>
+        <div class="dsf-a dsf-row"><div class="dsf-a-col"><p class="dsf-p">{{ t_a3 }}</p></div></div>
+      </details>
+
+      <details class="dsf-q-row">
+        <summary>
+          <span class="dsf-n dsf-micro">04</span>
+          <h3 class="dsf-h3">{{ t_q4 }}</h3>
+          <span class="dsf-mark" aria-hidden="true">
+            <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h14"/><path class="v" d="M7 0v14"/></svg>
+          </span>
+        </summary>
+        <div class="dsf-a dsf-row"><div class="dsf-a-col"><p class="dsf-p">{{ t_a4 }}</p></div></div>
+      </details>
+
+    </div>
+
+    <!-- ── GRUPO B ──────────────────────────────────────────────────────── -->
+    <div class="dsf-group-head dsf-row" id="dsf-group-b">
+      <div class="dsf-rail"><p class="dsf-micro dsf-micro--red">B</p></div>
+      <div class="dsf-field-a"><h2 class="dsf-h2">{{ t_gB }}</h2></div>
+    </div>
+
+    <div class="dsf-list">
+
+      <details class="dsf-q-row">
+        <summary>
+          <span class="dsf-n dsf-micro">05</span>
+          <h3 class="dsf-h3">{{ t_q5 }}</h3>
+          <span class="dsf-mark" aria-hidden="true">
+            <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h14"/><path class="v" d="M7 0v14"/></svg>
+          </span>
+        </summary>
+        <div class="dsf-a dsf-row"><div class="dsf-a-col"><p class="dsf-p">{{ t_a5 }}</p></div></div>
+      </details>
+
+      <details class="dsf-q-row">
+        <summary>
+          <span class="dsf-n dsf-micro">06</span>
+          <h3 class="dsf-h3">{{ t_q6 }}</h3>
+          <span class="dsf-mark" aria-hidden="true">
+            <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h14"/><path class="v" d="M7 0v14"/></svg>
+          </span>
+        </summary>
+        <div class="dsf-a dsf-row"><div class="dsf-a-col"><p class="dsf-p">{{ t_a6 }}</p></div></div>
+      </details>
+
+    </div>
+
+    <!-- ── GRUPO C ──────────────────────────────────────────────────────── -->
+    <div class="dsf-group-head dsf-row" id="dsf-group-c">
+      <div class="dsf-rail"><p class="dsf-micro dsf-micro--red">C</p></div>
+      <div class="dsf-field-a"><h2 class="dsf-h2">{{ t_gC }}</h2></div>
+    </div>
+
+    <div class="dsf-list">
+
+      <details class="dsf-q-row">
+        <summary>
+          <span class="dsf-n dsf-micro">07</span>
+          <h3 class="dsf-h3">{{ t_q7 }}</h3>
+          <span class="dsf-mark" aria-hidden="true">
+            <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h14"/><path class="v" d="M7 0v14"/></svg>
+          </span>
+        </summary>
+        <div class="dsf-a dsf-row"><div class="dsf-a-col"><p class="dsf-p">{{ t_a7 }}</p></div></div>
+      </details>
+
+      <details class="dsf-q-row">
+        <summary>
+          <span class="dsf-n dsf-micro">08</span>
+          <h3 class="dsf-h3">{{ t_q8 }}</h3>
+          <span class="dsf-mark" aria-hidden="true">
+            <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h14"/><path class="v" d="M7 0v14"/></svg>
+          </span>
+        </summary>
+        <div class="dsf-a dsf-row"><div class="dsf-a-col"><p class="dsf-p">{{ t_a8 }}</p></div></div>
+      </details>
+
+    </div>
+
+    <!-- ── ÍNDICE DE CIERRE · EL PLANO ROJO ─────────────────────────────── -->
+    <div class="dsf-block dsf-row">
+      <div class="dsf-plane dsf-row">
+        <div class="dsf-rail">
+          <p class="dsf-micro dsf-micro--rev">{{ t_index }}</p>
+        </div>
+        <div class="dsf-axis">
+          <ol>
+            <li>
+              <a class="dsf-index-row dsf-row" href="{{ u_cal }}">
+                <span class="dsf-idx dsf-micro">01</span>
+                <span class="dsf-idx-body">
+                  <span class="dsf-h3">{{ t_i1 }}</span>
+                  <span class="dsf-dots" aria-hidden="true"></span>
+                  <span class="dsf-nano dsf-idx-path">PAGES/MONTHLY-CALENDAR</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="dsf-index-row dsf-row" href="{{ u_reg }}">
+                <span class="dsf-idx dsf-micro">02</span>
+                <span class="dsf-idx-body">
+                  <span class="dsf-h3">{{ t_i2 }}</span>
+                  <span class="dsf-dots" aria-hidden="true"></span>
+                  <span class="dsf-nano dsf-idx-path">PAGES/REGISTERFORM</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="dsf-index-row dsf-row" href="{{ u_con }}">
+                <span class="dsf-idx dsf-micro">03</span>
+                <span class="dsf-idx-body">
+                  <span class="dsf-h3">{{ t_i3 }}</span>
+                  <span class="dsf-dots" aria-hidden="true"></span>
+                  <span class="dsf-nano dsf-idx-path">PAGES/CONTACT</span>
+                </span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FOLIO ────────────────────────────────────────────────────────── -->
+    <footer class="dsf-foot">
+      <div class="dsf-folio-rule" aria-hidden="true"></div>
+      <p class="dsf-folio dsf-nano">
+        <a href="{{ u_p1 }}">{{ t_f1 }}</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="{{ u_p2 }}">{{ t_f2 }}</a>
+        <span aria-hidden="true">&middot;</span>
+        <span class="is-current" aria-current="page">{{ t_f3 }}</span>
+      </p>
+      <p class="dsf-nano dsf-imprint">{{ t_imprint }}</p>
+    </footer>
+
+  </div>
+</section>
+
+<style>
+/* =========================================================================
+   DERMASWISS — SISTEMA LÁMINA · lámina 03 (FAQ) · bloque de tokens
+   TRAMPA LIQUID: nunca dos llaves de apertura adyacentes.
+   ========================================================================= */
+.dsf {
+  --ds-red:       #db0032;
+  --ds-red-deep:  #a80028;
+  --ds-ink:       #1a1c21;
+  --ds-stone:     #6d6a67;
+  --ds-paper:     #fdfbf9;
+  --ds-line:      #ece5df;
+  --ds-line-ink:  rgba(26, 28, 33, .16);
+  --ds-line-rev:  rgba(255, 255, 255, .30);
+
+  --ds-sans: var(--font-heading-family, 'DM Sans', system-ui, sans-serif);
+  --ds-text: var(--font-body-family, 'DM Sans', system-ui, sans-serif);
+  --ds-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --ds-w-reg: 400;
+  --ds-w-bold: 700;
+
+  --ds-max: 1280px;
+  --ds-pad: clamp(20px, 4.5vw, 72px);
+  --ds-gap: clamp(14px, 1.7vw, 26px);
+
+  --ds-block: clamp(56px, 7.5vw, 112px);
+  --ds-stack: clamp(20px, 2.4vw, 34px);
+  --ds-s1: 8px;
+  --ds-s2: 16px;
+  --ds-s3: 24px;
+  --ds-s4: 40px;
+
+  --ds-fs-display: clamp(44px, 8.6vw, 112px);
+  --ds-fs-numeral: clamp(64px, 13vw, 188px);
+  --ds-fs-h2:      clamp(24px, 2.9vw, 38px);
+  --ds-fs-h3:      clamp(19px, 2.1vw, 26px);
+  --ds-fs-lead:    clamp(18px, 1.6vw, 22px);
+  --ds-fs-body:    clamp(15.5px, 1.05vw, 17px);
+  --ds-fs-micro:   12px;
+  --ds-fs-nano:    11px;
+
+  --ds-rule:     1px solid var(--ds-line);
+  --ds-rule-ink: 1px solid var(--ds-line-ink);
+  --ds-rule-red: 2px solid var(--ds-red);
+
+  background: var(--ds-paper);
+  color: var(--ds-ink);
+  font-family: var(--ds-text);
+  font-size: var(--ds-fs-body);
+  font-weight: var(--ds-w-reg);
+  line-height: 1.62;
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-font-smoothing: antialiased;
+  padding-block: clamp(40px, 6vw, 88px) clamp(48px, 7vw, 104px);
+  display: block;
+}
+
+.dsf *,
+.dsf *::before,
+.dsf *::after { box-sizing: border-box; }
+.dsf * { min-width: 0; border-radius: 0; box-shadow: none; text-align: left; }
+.dsf :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; }
+.dsf :where(h1, h2, h3) { font-family: var(--ds-sans); }
+.dsf p { overflow-wrap: break-word; }
+.dsf ol,
+.dsf ul { list-style: none; padding: 0; margin: 0; }
+.dsf svg { display: block; }
+
+/* --- escala tipográfica (roles cerrados) ------------------------------- */
+.dsf-display {
+  font-family: var(--ds-sans);
+  font-size: var(--ds-fs-display);
+  font-weight: var(--ds-w-reg);
+  line-height: .88;
+  letter-spacing: -.022em;
+  text-transform: uppercase;
+}
+.dsf-numeral {
+  font-family: var(--ds-sans);
+  font-size: var(--ds-fs-numeral);
+  font-weight: var(--ds-w-reg);
+  line-height: .78;
+  letter-spacing: -.05em;
+  margin-bottom: -.08em;
+  font-variant-numeric: tabular-nums;
+}
+.dsf-h2 {
+  font-size: var(--ds-fs-h2);
+  font-weight: var(--ds-w-bold);
+  line-height: 1.04;
+  letter-spacing: -.025em;
+}
+.dsf-h3 {
+  font-family: var(--ds-sans);
+  font-size: var(--ds-fs-h3);
+  font-weight: var(--ds-w-bold);
+  line-height: 1.18;
+  letter-spacing: -.015em;
+}
+.dsf-p {
+  font-size: var(--ds-fs-body);
+  line-height: 1.62;
+  max-width: 62ch;
+}
+.dsf-micro {
+  font-family: var(--ds-mono);
+  font-size: var(--ds-fs-micro);
+  font-weight: var(--ds-w-reg);
+  line-height: 1.25;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ds-stone);
+}
+.dsf-micro--red { color: var(--ds-red); }
+.dsf-micro--rev { color: #fff; }
+.dsf-nano {
+  font-family: var(--ds-mono);
+  font-size: var(--ds-fs-nano);
+  font-weight: var(--ds-w-reg);
+  line-height: 1.35;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ds-stone);
+}
+.dsf-leadin {
+  font-weight: var(--ds-w-bold);
+  text-transform: uppercase;
+  letter-spacing: .015em;
+}
+
+/* --- rejilla ----------------------------------------------------------- */
+.dsf-wrap {
+  max-width: var(--ds-max);
+  margin-inline: auto;
+  padding-inline: var(--ds-pad);
+}
+.dsf-row {
+  display: grid;
+  column-gap: var(--ds-gap);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: var(--ds-s2);
+}
+.dsf-rail,
+.dsf-axis,
+.dsf-field-a,
+.dsf-a-col,
+.dsf-numeral-col { grid-column: 1 / 5; }
+.dsf-axis,
+.dsf-field-a { border-left: 0; padding-left: 0; }
+.dsf-rail > * + * { margin-top: var(--ds-s1); }
+
+.dsf-numeral-col,
+.dsf-numeral-col > * { text-align: right; }
+
+/* --- masthead ---------------------------------------------------------- */
+.dsf-masthead .dsf-axis { padding-top: var(--ds-stack); padding-bottom: var(--ds-block); }
+.dsf-redrule {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--ds-red);
+  margin-top: var(--ds-stack);
+}
+
+/* --- cabecera de grupo -------------------------------------------------- */
+.dsf-group-head {
+  border-top: var(--ds-rule-red);
+  scroll-margin-top: 96px;
+}
+.dsf-group-head > * { padding-block: var(--ds-block) var(--ds-s4); }
+
+/* --- registro de preguntas ---------------------------------------------- */
+.dsf-list { position: relative; }
+.dsf-q-row { border-top: var(--ds-rule); }
+.dsf-q-row summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--ds-gap);
+  row-gap: 6px;
+  align-items: start;
+  padding-block: 22px;
+  cursor: pointer;
+  list-style: none;
+}
+.dsf-q-row summary::-webkit-details-marker { display: none; }
+.dsf-q-row summary::marker { content: ""; }
+.dsf-q-row summary:focus-visible { outline: 2px solid var(--ds-red); outline-offset: 3px; }
+.dsf-n { grid-column: 1; grid-row: 1; }
+.dsf-mark {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  color: var(--ds-red);
+  padding-top: .35em;
+}
+.dsf-q-row summary .dsf-h3 { grid-column: 1 / 3; grid-row: 2; }
+.dsf-q-row[open] .dsf-mark .v { opacity: 0; }
+.dsf-q-row[open] .dsf-n { color: var(--ds-red); }
+.dsf-a { padding-block: 4px 30px; row-gap: 0; }
+
+/* --- índice de cierre ---------------------------------------------------- */
+.dsf-index-row {
+  align-items: baseline;
+  border-top: var(--ds-rule);
+  padding-block: 22px;
+  box-shadow: none;
+  text-decoration: none;
+  color: inherit;
+  row-gap: 4px;
+  transition: background-color .12s linear, color .12s linear;
+}
+.dsf-idx { grid-column: 1 / 5; }
+.dsf-idx-body {
+  grid-column: 1 / 5;
+  display: flex;
+  align-items: baseline;
+  column-gap: var(--ds-gap);
+}
+.dsf-dots {
+  flex: 1 1 auto;
+  border-bottom: 1px dotted var(--ds-line-ink);
+  transform: translateY(-.28em);
+}
+.dsf-idx-path { display: none; flex: 0 0 auto; }
+
+/* --- plano rojo ---------------------------------------------------------- */
+.dsf-block > * { padding-block: var(--ds-block); }
+.dsf-block > .dsf-plane { padding-block: 0; }
+.dsf-plane {
+  grid-column: 1 / -1;
+  margin-inline: calc(-1 * var(--ds-pad));
+  padding-inline: var(--ds-pad);
+  background: var(--ds-red);
+  color: #fff;
+}
+.dsf-plane > * { padding-block: clamp(48px, 6vw, 96px); }
+.dsf-plane .dsf-h3,
+.dsf-plane .dsf-nano,
+.dsf-plane .dsf-micro { color: #fff; }
+.dsf-plane .dsf-index-row { border-top-color: var(--ds-line-rev); }
+.dsf-plane .dsf-dots { border-bottom-color: rgba(255, 255, 255, .35); }
+
+/* --- folio ---------------------------------------------------------------- */
+.dsf-foot { padding-top: var(--ds-block); }
+.dsf-folio-rule {
+  height: 8px;
+  border-top: 1px solid var(--ds-line-ink);
+  background-image: repeating-linear-gradient(to right, var(--ds-line-ink) 0 1px, transparent 1px 48px);
+  background-size: 48px 4px;
+  background-repeat: repeat-x;
+  margin-bottom: 14px;
+}
+.dsf-folio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  align-items: baseline;
+}
+.dsf-folio .is-current { color: var(--ds-red); }
+.dsf-imprint { margin-top: var(--ds-s2); }
+
+/* --- enlaces -------------------------------------------------------------- */
+.dsf a {
+  color: var(--ds-ink);
+  text-decoration: none;
+  box-shadow: inset 0 -1px 0 var(--ds-red);
+  transition: box-shadow .12s linear, color .12s linear, background-color .12s linear;
+}
+.dsf a:hover { color: var(--ds-red-deep); box-shadow: inset 0 -2px 0 var(--ds-red-deep); }
+.dsf a:focus-visible { outline: 2px solid var(--ds-red); outline-offset: 3px; }
+
+.dsf .dsf-folio a { color: var(--ds-stone); }
+.dsf .dsf-folio a:hover { color: var(--ds-red-deep); }
+
+.dsf .dsf-index-row { box-shadow: none; color: inherit; }
+.dsf .dsf-index-row:hover { box-shadow: none; }
+.dsf .dsf-plane .dsf-index-row:hover { background: #fff; color: var(--ds-red); }
+.dsf .dsf-plane .dsf-index-row:hover .dsf-h3,
+.dsf .dsf-plane .dsf-index-row:hover .dsf-micro,
+.dsf .dsf-plane .dsf-index-row:hover .dsf-nano { color: var(--ds-red); }
+.dsf .dsf-plane .dsf-index-row:hover .dsf-dots { border-bottom-color: rgba(219, 0, 50, .5); }
+.dsf .dsf-plane .dsf-index-row:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+
+/* ==========================================================================
+   TABLET — desde 600px · 8 columnas
+   ========================================================================== */
+@media (min-width: 600px) {
+  .dsf-row {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .dsf-rail {
+    grid-column: 1 / 3;
+  }
+  .dsf-axis,
+  .dsf-field-a,
+  .dsf-a-col,
+  .dsf-numeral-col {
+    grid-column: 3 / 9;
+  }
+  .dsf-axis,
+  .dsf-field-a {
+    border-left: var(--ds-rule);
+    padding-left: var(--ds-gap);
+  }
+  .dsf-masthead .dsf-rail,
+  .dsf-masthead .dsf-numeral-col {
+    grid-row: 1;
+  }
+  .dsf-masthead .dsf-axis {
+    grid-row: 2;
+  }
+  .dsf-redrule {
+    width: calc((100% - var(--ds-gap)) / 3);
+  }
+  .dsf-list::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc((100% + var(--ds-gap)) / 4);
+    width: 1px;
+    background: var(--ds-line);
+    pointer-events: none;
+  }
+  .dsf-q-row summary {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    row-gap: 0;
+  }
+  .dsf-n {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    padding-top: .45em;
+  }
+  .dsf-q-row summary .dsf-h3 {
+    grid-column: 3 / 8;
+    grid-row: 1;
+    padding-left: var(--ds-gap);
+  }
+  .dsf-mark {
+    grid-column: 8 / 9;
+    grid-row: 1;
+  }
+  .dsf-a-col {
+    padding-left: var(--ds-gap);
+  }
+  .dsf-idx {
+    grid-column: 1 / 3;
+  }
+  .dsf-idx-body {
+    grid-column: 3 / 9;
+  }
+  .dsf-idx-path {
+    display: block;
+  }
+  .dsf-plane .dsf-axis {
+    border-left-color: var(--ds-line-rev);
+  }
+}
+
+/* ==========================================================================
+   DESKTOP — desde 960px · 12 columnas · la composición real
+   ========================================================================== */
+@media (min-width: 960px) {
+  .dsf-row {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .dsf-rail {
+    grid-column: 1 / 4;
+  }
+  .dsf-axis {
+    grid-column: 4 / 13;
+  }
+  .dsf-field-a {
+    grid-column: 4 / 8;
+  }
+  .dsf-a-col {
+    grid-column: 8 / 13;
+    padding-left: 0;
+  }
+  .dsf-numeral-col {
+    grid-column: 9 / 13;
+  }
+  .dsf-redrule {
+    width: calc((200% - 5 * var(--ds-gap)) / 9);
+  }
+  .dsf-q-row summary {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .dsf-n {
+    grid-column: 1 / 4;
+  }
+  .dsf-q-row summary .dsf-h3 {
+    grid-column: 4 / 11;
+  }
+  .dsf-mark {
+    grid-column: 12 / 13;
+  }
+  .dsf-idx {
+    grid-column: 1 / 4;
+  }
+  .dsf-idx-body {
+    grid-column: 4 / 13;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsf *,
+  .dsf *::before,
+  .dsf *::after { transition: none !important; animation: none !important; }
+}
+</style>
+
+{% schema %}
+{
+  "name": "DS — FAQ",
+  "tag": "section",
+  "presets": [{ "name": "DS — FAQ" }]
+}
+{% endschema %}
