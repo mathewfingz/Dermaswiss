@@ -15,6 +15,7 @@
 {%- assign h_p3 = 'faq' -%}
 
 {%- if L == 'es' -%}
+  {%- assign t_plate     = 'L&Aacute;MINA 01 / 03' -%}
 
   {%- assign t_title      = 'DERMASWISS<br>DESDE 1992' -%}
   {%- assign t_num_cap    = 'A&Ntilde;OS &middot; SUIZA' -%}
@@ -44,6 +45,7 @@
   {%- assign t_imprint    = 'DERMASWISS PROFESSIONAL &middot; SUIZA 1992' -%}
 
 {%- else -%}
+  {%- assign t_plate     = 'PLATE 01 / 03' -%}
 
   {%- assign t_title      = 'DERMASWISS<br>SINCE 1992' -%}
   {%- assign t_num_cap    = 'YEARS &middot; SWITZERLAND' -%}
@@ -84,7 +86,7 @@
 
       <div class="dss-rail">
         <p class="dss-nano">DERMASWISSPRO.COM</p>
-        <p class="dss-nano">PLATE 01 / 03</p>
+        <p class="dss-nano">{{ t_plate }}</p>
       </div>
 
       <div class="dss-numeral-col">

@@ -16,6 +16,7 @@
 {%- assign u_p3 = root | append: 'pages/' | append: h_p3 -%}
 
 {%- if L == 'es' -%}
+  {%- assign t_plate     = 'L&Aacute;MINA 02 / 03' -%}
 
   {%- assign cls_h1 = 'dsb-display dsb-display--long' -%}
   {%- assign t_title = 'BENEFICIOS &mdash;<br>PENSADOS PARA TU<br>PR&Aacute;CTICA PROFESIONAL' -%}
@@ -56,6 +57,7 @@
   {%- assign t_foot = 'DERMASWISS PROFESSIONAL &middot; SUIZA 1992' -%}
 
 {%- else -%}
+  {%- assign t_plate     = 'PLATE 02 / 03' -%}
 
   {%- assign cls_h1 = 'dsb-display' -%}
   {%- assign t_title = 'BENEFITS &mdash;<br>BUILT FOR YOUR PRACTICE' -%}
@@ -104,7 +106,7 @@
     <header class="dsb-masthead dsb-row">
       <div class="dsb-rail">
         <p class="dsb-nano">DERMASWISSPRO.COM</p>
-        <p class="dsb-nano">PLATE 02 / 03</p>
+        <p class="dsb-nano">{{ t_plate }}</p>
       </div>
       <div class="dsb-numeral-col">
         <p class="dsb-numeral">05</p>

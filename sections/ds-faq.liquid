@@ -19,6 +19,7 @@
 {%- assign u_p2  = root | append: 'pages/' | append: h_p2 -%}
 
 {%- if L == 'es' -%}
+  {%- assign t_plate     = 'L&Aacute;MINA 03 / 03' -%}
 
   {%- assign t_title      = 'PREGUNTAS<br>FRECUENTES' -%}
   {%- assign t_num_cap    = 'PREGUNTAS' -%}
@@ -56,6 +57,7 @@
   {%- assign t_imprint = 'DERMASWISS PROFESSIONAL &middot; SUIZA 1992' -%}
 
 {%- else -%}
+  {%- assign t_plate     = 'PLATE 03 / 03' -%}
 
   {%- assign t_title      = 'FREQUENTLY ASKED<br>QUESTIONS' -%}
   {%- assign t_num_cap    = 'QUESTIONS' -%}
@@ -101,7 +103,7 @@
     <header class="dsf-masthead dsf-row">
       <div class="dsf-rail">
         <p class="dsf-nano">DERMASWISSPRO.COM</p>
-        <p class="dsf-nano">PLATE 03 / 03</p>
+        <p class="dsf-nano">{{ t_plate }}</p>
       </div>
       <div class="dsf-numeral-col">
         <p class="dsf-numeral">08</p>
