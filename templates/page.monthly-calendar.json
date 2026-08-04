@@ -44,7 +44,7 @@
             "registration_link": "/pages/barrera-cutanea",
             "event_description": "<p>Martes 9:30 a.m. hora del Este · 30 cupos · Exclusivo para profesionales de la estética.</p>",
             "event_color": "#db0032",
-            "language": "es"
+            "language": "all"
           }
         },
         "event_hiperpigmentacion": {
@@ -59,7 +59,7 @@
             "registration_link": "/pages/hiperpigmentacion",
             "event_description": "<p>Martes 9:30 a.m. hora del Este · 30 cupos · Exclusivo para profesionales de la estética.</p>",
             "event_color": "#db0032",
-            "language": "es"
+            "language": "all"
           }
         }
       },
