@@ -73,11 +73,16 @@
         }
       },
       "block_order": ["place", "price"],
-      "settings": {}
+      "settings": {
+        "ticket_product": "entrada-el-secreto-de-la-barrera-cutanea",
+        "ticket_handle": "entrada-el-secreto-de-la-barrera-cutanea"
+      }
     },
     "registration": {
       "type": "talk-registration",
       "settings": {
+        "ticket_product": "entrada-el-secreto-de-la-barrera-cutanea",
+        "ticket_handle": "entrada-el-secreto-de-la-barrera-cutanea",
         "total_cupos": "30",
         "form_title": "Registro",
         "submit_text": "Reservar mi cupo — pagar $20.00",
