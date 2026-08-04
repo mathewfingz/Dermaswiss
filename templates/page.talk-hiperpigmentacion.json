@@ -1,0 +1,143 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "talk-hero",
+      "settings": {
+        "eyebrow": "Presencial · Miami",
+        "title_line1": "Lo que nadie te enseñó",
+        "title_line2": "de la Hiperpigmentación",
+        "subtitle": "causas, ciencia y tratamiento efectivo",
+        "show_helix": true
+      }
+    },
+    "speaker": {
+      "type": "talk-speaker",
+      "blocks": {
+        "when-date": {
+          "type": "when",
+          "settings": {
+            "icon": "calendar",
+            "bold": "Martes",
+            "text": "Agosto 18"
+          }
+        },
+        "when-time": {
+          "type": "when",
+          "settings": {
+            "icon": "clock",
+            "bold": "9:30 a.m.",
+            "text": "Hora del Este"
+          }
+        }
+      },
+      "block_order": [
+        "when-date",
+        "when-time"
+      ],
+      "settings": {
+        "label": "Speaker",
+        "name": "Dr. Miguel Argüelles",
+        "photo_asset": "arguelles-lifting.jpg"
+      }
+    },
+    "cards": {
+      "type": "talk-info-cards",
+      "blocks": {
+        "place": {
+          "type": "card",
+          "settings": {
+            "icon": "location",
+            "label": "Presencial",
+            "big": "DermaSwiss",
+            "big_suffix": "",
+            "sub": "2806 NW 79th Ave\nMiami, FL 33122",
+            "link_text": "Cómo llegar",
+            "link_url": "https://maps.google.com/?q=2806+NW+79th+Ave,+Miami,+FL+33122",
+            "cta_text": "",
+            "cta_sub": "",
+            "cta_url": "#rc-form"
+          }
+        },
+        "price": {
+          "type": "card",
+          "settings": {
+            "icon": "price",
+            "label": "Inversión",
+            "big": "$20",
+            "big_suffix": "USD",
+            "sub": "Exclusivo para profesionales de la estética",
+            "link_text": "",
+            "link_url": "",
+            "cta_text": "Reserva tu cupo",
+            "cta_sub": "Cupos limitados",
+            "cta_url": "#rc-form"
+          }
+        }
+      },
+      "block_order": [
+        "place",
+        "price"
+      ],
+      "settings": {
+        "ticket_product": "entrada-hiperpigmentacion",
+        "ticket_handle": "entrada-hiperpigmentacion"
+      }
+    },
+    "registration": {
+      "type": "talk-registration",
+      "settings": {
+        "ticket_product": "entrada-hiperpigmentacion",
+        "ticket_handle": "entrada-hiperpigmentacion",
+        "total_cupos": "30",
+        "form_title": "Registro",
+        "submit_text": "Reservar mi cupo — pagar $20.00",
+        "submit_wait": "Llevándote al checkout…",
+        "fine_print": "Serás dirigido al checkout seguro de la tienda. Tu registro se confirma con el pago.",
+        "note_attr": "Registro — Lo que nadie te enseñó de la hiperpigmentación (Agosto 18)",
+        "soldout_title": "Agotado",
+        "soldout_text": "Todos los cupos para esta charla han sido reservados. ¡Gracias por tu interés!",
+        "label_first": "Nombre *",
+        "label_last": "Apellido *",
+        "label_phone": "Teléfono *",
+        "ph_phone": "+1 305 000 0000",
+        "label_email": "Correo electrónico *",
+        "ph_email": "tu@email.com",
+        "label_state": "Estado o región *",
+        "ph_state": "Ej.: Florida",
+        "label_language": "Idioma preferido *",
+        "select_placeholder": "Selecciona…",
+        "label_biz": "¿Eres dueño de un negocio? *",
+        "label_yes": "Sí",
+        "label_no": "No",
+        "label_bizname": "Nombre del negocio *",
+        "label_license": "Número de licencia profesional *",
+        "label_ref": "¿Cómo te enteraste de DermaSwiss? *",
+        "ref_options": "Referido, Redes sociales, Otro"
+      }
+    },
+    "footer": {
+      "type": "talk-footer",
+      "settings": {
+        "tag_strong": "#Skin Knowledge",
+        "tag_rest": "you can trust",
+        "note": "Exclusivo para profesionales de la estética"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "speaker",
+    "cards",
+    "registration",
+    "footer"
+  ]
+}
