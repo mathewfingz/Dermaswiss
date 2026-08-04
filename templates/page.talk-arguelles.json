@@ -1,0 +1,121 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "talk-hero",
+      "settings": {
+        "eyebrow": "On-site · Miami",
+        "title_line1": "Non-Surgical",
+        "title_line2": "Facial Lifting",
+        "subtitle": "with peptides and microcurrents",
+        "show_helix": true
+      }
+    },
+    "speaker": {
+      "type": "talk-speaker",
+      "blocks": {
+        "when-date": {
+          "type": "when",
+          "settings": { "icon": "calendar", "bold": "Tuesday", "text": "August 4" }
+        },
+        "when-time": {
+          "type": "when",
+          "settings": { "icon": "clock", "bold": "9:30 a.m.", "text": "Eastern time" }
+        }
+      },
+      "block_order": ["when-date", "when-time"],
+      "settings": {
+        "label": "Speaker",
+        "name": "Dr. Miguel Argüelles",
+        "photo_asset": "arguelles-lifting.jpg"
+      }
+    },
+    "cards": {
+      "type": "talk-info-cards",
+      "blocks": {
+        "place": {
+          "type": "card",
+          "settings": {
+            "icon": "location",
+            "label": "In person",
+            "big": "DermaSwiss",
+            "big_suffix": "",
+            "sub": "2806 NW 79th Ave\nMiami, FL 33122",
+            "link_text": "Get directions",
+            "link_url": "https://maps.google.com/?q=2806+NW+79th+Ave,+Miami,+FL+33122",
+            "cta_text": "",
+            "cta_sub": "",
+            "cta_url": "#rc-form"
+          }
+        },
+        "price": {
+          "type": "card",
+          "settings": {
+            "icon": "price",
+            "label": "Investment",
+            "big": "$20",
+            "big_suffix": "USD",
+            "sub": "Exclusively for esthetics professionals",
+            "link_text": "",
+            "link_url": "",
+            "cta_text": "Reserve your seat",
+            "cta_sub": "Limited seats",
+            "cta_url": "#rc-form"
+          }
+        }
+      },
+      "block_order": ["place", "price"],
+      "settings": {
+        "ticket_product": "entrada-lifting-facial-no-quirurgico"
+      }
+    },
+    "registration": {
+      "type": "talk-registration",
+      "settings": {
+        "ticket_product": "entrada-lifting-facial-no-quirurgico",
+        "total_cupos": "30",
+        "form_title": "Registration",
+        "submit_text": "Reserve my seat — pay $20.00",
+        "submit_wait": "Taking you to checkout…",
+        "fine_print": "You’ll be taken straight to the store’s secure checkout. Your registration is confirmed upon payment.",
+        "note_attr": "Registration — Non-Surgical Facial Lifting talk (August 4)",
+        "soldout_title": "Sold out",
+        "soldout_text": "All 30 seats for this talk have been reserved. Thank you for your interest!",
+        "label_first": "First name *",
+        "label_last": "Last name *",
+        "label_phone": "Phone *",
+        "ph_phone": "+1 305 000 0000",
+        "label_email": "Email *",
+        "ph_email": "you@email.com",
+        "label_state": "State or region *",
+        "ph_state": "E.g.: Florida",
+        "label_language": "Preferred language *",
+        "select_placeholder": "Select…",
+        "label_biz": "Are you a business owner? *",
+        "label_yes": "Yes",
+        "label_no": "No",
+        "label_bizname": "Business name *",
+        "label_license": "Professional license number *",
+        "label_ref": "How did you hear about DermaSwiss? *",
+        "ref_options": "Referral, Social media, Other"
+      }
+    },
+    "footer": {
+      "type": "talk-footer",
+      "settings": {
+        "tag_strong": "#Skin Knowledge",
+        "tag_rest": "you can trust",
+        "note": "Exclusively for esthetics professionals"
+      }
+    }
+  },
+  "order": ["hero", "speaker", "cards", "registration", "footer"]
+}

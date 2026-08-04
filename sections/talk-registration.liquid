@@ -1,0 +1,256 @@
+{% comment %}
+  Registro de charla + checkout directo.
+  El cupo lo controla el inventario del producto de entrada (política DENY):
+  esta sección solo lo refleja; el bloqueo real ocurre en el checkout.
+{% endcomment %}
+{{ 'talk-landing.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign ticket = section.settings.ticket_product
+  if ticket == blank and section.settings.ticket_handle != blank
+    assign ticket = all_products[section.settings.ticket_handle]
+  endif
+  assign soldout = false
+  assign configured = false
+  if ticket != blank and ticket.empty? == false
+    assign configured = true
+    assign tvar = ticket.selected_or_first_available_variant
+    assign qty = tvar.inventory_quantity | default: 0
+    if tvar == blank or tvar.available == false or qty <= 0
+      assign soldout = true
+    endif
+  endif
+-%}
+
+<section class="rc">
+  <div class="rc-inner">
+
+    {%- if configured == false -%}
+      {%- if request.design_mode -%}
+      <div class="rc-soldout" style="background:#6d6a67;">
+        <h2>Falta el producto de entrada</h2>
+        <p>Selecciona el producto de entrada en los ajustes de esta sección para activar el formulario de registro.</p>
+      </div>
+      {%- endif -%}
+    {%- elsif soldout -%}
+      <div class="rc-soldout">
+        <h2>{{ section.settings.soldout_title }}</h2>
+        <p>{{ section.settings.soldout_text }}</p>
+      </div>
+    {%- else -%}
+      <form id="rc-form" class="rc-form" novalidate>
+        <h3 class="rc-form-title">{{ section.settings.form_title }}</h3>
+
+        <div class="rc-grid">
+          <label class="rc-field">
+            <span>{{ section.settings.label_first }}</span>
+            <input type="text" name="nombre" required autocomplete="given-name">
+          </label>
+          <label class="rc-field">
+            <span>{{ section.settings.label_last }}</span>
+            <input type="text" name="apellido" required autocomplete="family-name">
+          </label>
+          <label class="rc-field">
+            <span>{{ section.settings.label_phone }}</span>
+            <input type="tel" name="telefono" required autocomplete="tel" placeholder="{{ section.settings.ph_phone }}">
+          </label>
+          <label class="rc-field">
+            <span>{{ section.settings.label_email }}</span>
+            <input type="email" name="email" required autocomplete="email" placeholder="{{ section.settings.ph_email }}">
+          </label>
+          <label class="rc-field">
+            <span>{{ section.settings.label_state }}</span>
+            <input type="text" name="estado" required placeholder="{{ section.settings.ph_state }}">
+          </label>
+          <label class="rc-field">
+            <span>{{ section.settings.label_language }}</span>
+            <select name="idioma" required>
+              <option value="" disabled selected>{{ section.settings.select_placeholder }}</option>
+              <option value="English">English</option>
+              <option value="Spanish">Espa&ntilde;ol</option>
+              <option value="Portuguese">Portugu&ecirc;s</option>
+            </select>
+          </label>
+        </div>
+
+        <fieldset class="rc-field rc-radio">
+          <legend>{{ section.settings.label_biz }}</legend>
+          <label><input type="radio" name="negocio" value="Yes" required> {{ section.settings.label_yes }}</label>
+          <label><input type="radio" name="negocio" value="No"> {{ section.settings.label_no }}</label>
+        </fieldset>
+
+        <label class="rc-field rc-hidden rc-biz-name" id="rc-negocio-nombre">
+          <span>{{ section.settings.label_bizname }}</span>
+          <input type="text" name="negocio_nombre" autocomplete="organization">
+        </label>
+
+        <div class="rc-grid">
+          <label class="rc-field">
+            <span>{{ section.settings.label_license }}</span>
+            <input type="text" name="licencia" required>
+          </label>
+          <label class="rc-field">
+            <span>{{ section.settings.label_ref }}</span>
+            <select name="referencia" required>
+              <option value="" disabled selected>{{ section.settings.select_placeholder }}</option>
+              {%- assign ref_options = section.settings.ref_options | split: ',' -%}
+              {%- for opt in ref_options -%}
+              <option>{{ opt | strip }}</option>
+              {%- endfor -%}
+            </select>
+          </label>
+        </div>
+
+        <button type="submit" class="rc-submit" id="rc-submit">
+          {{ section.settings.submit_text }}
+        </button>
+        <p class="rc-fine">{{ section.settings.fine_print }}</p>
+      </form>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{%- if configured and soldout == false -%}
+<script>
+  (function () {
+    var form = document.getElementById('rc-form');
+    if (!form) return;
+    var btn = document.getElementById('rc-submit');
+    var bizWrap = document.getElementById('rc-negocio-nombre');
+    var bizInput = bizWrap.querySelector('input');
+
+    form.querySelectorAll('[name="negocio"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        var yes = form.querySelector('[name="negocio"]:checked').value === 'Yes';
+        bizWrap.classList.toggle('rc-hidden', !yes);
+        bizInput.required = yes;
+        if (!yes) bizInput.value = '';
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+
+      var v = function (name) {
+        var el = form.querySelector('[name="' + name + '"]');
+        return (el && el.value || '').trim();
+      };
+      var negocio = (form.querySelector('[name="negocio"]:checked') || {}).value || '';
+
+      var p = new URLSearchParams();
+      p.set('checkout[email]', v('email'));
+      p.set('attributes[First name]', v('nombre'));
+      p.set('attributes[Last name]', v('apellido'));
+      p.set('attributes[Phone]', v('telefono'));
+      p.set('attributes[Email]', v('email'));
+      p.set('attributes[State or region]', v('estado'));
+      p.set('attributes[Preferred language]', v('idioma'));
+      p.set('attributes[Business owner]', negocio);
+      if (negocio === 'Yes') p.set('attributes[Business name]', v('negocio_nombre'));
+      p.set('attributes[Professional license number]', v('licencia'));
+      p.set('attributes[How did you hear about DermaSwiss]', v('referencia'));
+      p.set('note', {{ section.settings.note_attr | json }});
+
+      btn.disabled = true;
+      btn.textContent = {{ section.settings.submit_wait | json }};
+      window.location.href = '/cart/{{ tvar.id }}:1?' + p.toString();
+    });
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Charla — Registro",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    {
+      "type": "product",
+      "id": "ticket_product",
+      "label": "Producto de entrada"
+    },
+    {
+      "type": "text",
+      "id": "ticket_handle",
+      "label": "Handle del producto de entrada (alternativa)",
+      "info": "Se usa solo si no eliges producto arriba."
+    },
+    {
+      "type": "text",
+      "id": "total_cupos",
+      "label": "Cupos totales (solo informativo)",
+      "default": "30"
+    },
+    { "type": "header", "content": "Textos principales" },
+    {
+      "type": "text",
+      "id": "form_title",
+      "label": "Título del formulario",
+      "default": "Registration"
+    },
+    {
+      "type": "text",
+      "id": "submit_text",
+      "label": "Texto del botón de envío",
+      "default": "Reserve my seat — pay $20.00"
+    },
+    {
+      "type": "text",
+      "id": "submit_wait",
+      "label": "Texto del botón mientras redirige",
+      "default": "Taking you to checkout…"
+    },
+    {
+      "type": "textarea",
+      "id": "fine_print",
+      "label": "Letra pequeña bajo el botón",
+      "default": "You’ll be taken straight to the store’s secure checkout. Your registration is confirmed upon payment."
+    },
+    {
+      "type": "text",
+      "id": "note_attr",
+      "label": "Nota interna del pedido (identifica la charla)",
+      "default": "Registration — Non-Surgical Facial Lifting talk (August 4)"
+    },
+    { "type": "header", "content": "Agotado" },
+    {
+      "type": "text",
+      "id": "soldout_title",
+      "label": "Título cuando se agota",
+      "default": "Sold out"
+    },
+    {
+      "type": "textarea",
+      "id": "soldout_text",
+      "label": "Mensaje cuando se agota",
+      "default": "All 30 seats for this talk have been reserved. Thank you for your interest!"
+    },
+    { "type": "header", "content": "Etiquetas de los campos" },
+    { "type": "text", "id": "label_first", "label": "Nombre", "default": "First name *" },
+    { "type": "text", "id": "label_last", "label": "Apellido", "default": "Last name *" },
+    { "type": "text", "id": "label_phone", "label": "Teléfono", "default": "Phone *" },
+    { "type": "text", "id": "ph_phone", "label": "Placeholder teléfono", "default": "+1 305 000 0000" },
+    { "type": "text", "id": "label_email", "label": "Email", "default": "Email *" },
+    { "type": "text", "id": "ph_email", "label": "Placeholder email", "default": "you@email.com" },
+    { "type": "text", "id": "label_state", "label": "Estado o región", "default": "State or region *" },
+    { "type": "text", "id": "ph_state", "label": "Placeholder estado", "default": "E.g.: Florida" },
+    { "type": "text", "id": "label_language", "label": "Idioma preferido", "default": "Preferred language *" },
+    { "type": "text", "id": "select_placeholder", "label": "Placeholder de selects", "default": "Select…" },
+    { "type": "text", "id": "label_biz", "label": "Pregunta dueño de negocio", "default": "Are you a business owner? *" },
+    { "type": "text", "id": "label_yes", "label": "Opción Sí", "default": "Yes" },
+    { "type": "text", "id": "label_no", "label": "Opción No", "default": "No" },
+    { "type": "text", "id": "label_bizname", "label": "Nombre del negocio", "default": "Business name *" },
+    { "type": "text", "id": "label_license", "label": "Licencia profesional", "default": "Professional license number *" },
+    { "type": "text", "id": "label_ref", "label": "Cómo nos conociste", "default": "How did you hear about DermaSwiss? *" },
+    {
+      "type": "text",
+      "id": "ref_options",
+      "label": "Opciones de referencia (separadas por coma)",
+      "default": "Referral, Social media, Other"
+    }
+  ],
+  "presets": [{ "name": "Charla — Registro" }]
+}
+{% endschema %}

@@ -1,0 +1,90 @@
+{{ 'talk-landing.css' | asset_url | stylesheet_tag }}
+
+<section class="rc rc--top">
+  <div class="rc-inner">
+    <header class="rc-hero">
+      {%- if section.settings.show_helix -%}
+      <canvas class="rc-helix" id="rc-helix-{{ section.id }}" width="440" height="660" aria-hidden="true"></canvas>
+      {%- endif -%}
+      <div class="rc-hero-copy">
+        {%- if section.settings.eyebrow != blank -%}
+        <p class="rc-eyebrow"><span class="rc-eyebrow-dot"></span>{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h1 class="rc-title">{{ section.settings.title_line1 }}{%- if section.settings.title_line2 != blank -%}<br><em>{{ section.settings.title_line2 }}</em>{%- endif -%}</h1>
+        {%- if section.settings.subtitle != blank -%}
+        <p class="rc-sub">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+      </div>
+    </header>
+  </div>
+</section>
+
+{%- if section.settings.show_helix -%}
+<script>
+  (function () {
+    var c = document.getElementById('rc-helix-{{ section.id }}');
+    if (!c || !c.getContext) return;
+    var x = c.getContext('2d'), W = c.width, H = c.height;
+    var seed = function (i) { var s = Math.sin(i * 12.9898) * 43758.5453; return s - Math.floor(s); };
+    for (var i = 0; i < 64; i++) {
+      var t = i / 63, y = t * H;
+      var ang = t * Math.PI * 3.2;
+      var x1 = W / 2 + Math.sin(ang) * W * 0.32;
+      var x2 = W / 2 + Math.sin(ang + Math.PI) * W * 0.32;
+      var d = Math.abs(Math.sin(ang));
+      if (i % 4 === 0) {
+        x.strokeStyle = 'rgba(26,28,33,.05)';
+        x.lineWidth = 1;
+        x.beginPath(); x.moveTo(x1, y); x.lineTo(x2, y); x.stroke();
+      }
+      for (var s = 0; s < 2; s++) {
+        var px = s ? x2 : x1;
+        x.fillStyle = seed(i * 2 + s) > .72 ? 'rgba(219,0,50,.18)' : 'rgba(26,28,33,.09)';
+        x.beginPath();
+        x.arc(px + (seed(i * 7 + s) - .5) * 10, y, 1.6 + d * 2.4 * seed(i * 3 + s), 0, 7);
+        x.fill();
+      }
+    }
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Charla — Hero",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Etiqueta superior (pill roja)",
+      "default": "On-site · Miami"
+    },
+    {
+      "type": "text",
+      "id": "title_line1",
+      "label": "Título — línea 1",
+      "default": "Non-Surgical"
+    },
+    {
+      "type": "text",
+      "id": "title_line2",
+      "label": "Título — línea 2 (en rojo)",
+      "default": "Facial Lifting"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtítulo (itálica)",
+      "default": "with peptides and microcurrents"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_helix",
+      "label": "Mostrar adorno de hélice ADN",
+      "default": true
+    }
+  ],
+  "presets": [{ "name": "Charla — Hero" }]
+}
+{% endschema %}

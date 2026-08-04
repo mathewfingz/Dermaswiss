@@ -1,0 +1,113 @@
+{{ 'talk-landing.css' | asset_url | stylesheet_tag }}
+
+<section class="rc">
+  <div class="rc-inner">
+    <div class="rc-speaker">
+      <div class="rc-speaker-info">
+        {%- if section.settings.label != blank -%}
+        <p class="rc-label">{{ section.settings.label }}</p>
+        {%- endif -%}
+        <h2 class="rc-speaker-name">{{ section.settings.name }}</h2>
+        {%- if section.blocks.size > 0 -%}
+        <div class="rc-when">
+          {%- for block in section.blocks -%}
+            {%- unless forloop.first -%}<span class="rc-when-sep"></span>{%- endunless -%}
+            <span class="rc-when-item" {{ block.shopify_attributes }}>
+              {%- case block.settings.icon -%}
+              {%- when 'calendar' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+              {%- when 'clock' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              {%- when 'location' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              {%- endcase -%}
+              <span><strong>{{ block.settings.bold }}</strong>{{ block.settings.text }}</span>
+            </span>
+          {%- endfor -%}
+        </div>
+        {%- endif -%}
+      </div>
+      <div class="rc-speaker-photo">
+        {%- if section.settings.photo != blank -%}
+          {{ section.settings.photo | image_url: width: 800 | image_tag: loading: 'eager', alt: section.settings.name }}
+        {%- elsif section.settings.photo_asset != blank -%}
+          <img src="{{ section.settings.photo_asset | asset_url }}" alt="{{ section.settings.name | escape }}" width="684" height="914" loading="eager">
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Charla — Speaker",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Etiqueta",
+      "default": "Speaker"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "Nombre del speaker",
+      "default": "Dr. Miguel Argüelles"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo",
+      "label": "Foto del speaker"
+    },
+    {
+      "type": "text",
+      "id": "photo_asset",
+      "label": "Foto alternativa (archivo en assets del tema)",
+      "info": "Se usa solo si no eliges una foto arriba. Ej.: arguelles-lifting.jpg",
+      "default": "arguelles-lifting.jpg"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "when",
+      "name": "Dato de fecha/hora",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ícono",
+          "options": [
+            { "value": "calendar", "label": "Calendario" },
+            { "value": "clock", "label": "Reloj" },
+            { "value": "location", "label": "Ubicación" }
+          ],
+          "default": "calendar"
+        },
+        {
+          "type": "text",
+          "id": "bold",
+          "label": "Texto principal (negrita)",
+          "default": "Tuesday"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texto secundario",
+          "default": "August 4"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Charla — Speaker",
+      "blocks": [
+        { "type": "when", "settings": { "icon": "calendar", "bold": "Tuesday", "text": "August 4" } },
+        { "type": "when", "settings": { "icon": "clock", "bold": "9:30 a.m.", "text": "Eastern time" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

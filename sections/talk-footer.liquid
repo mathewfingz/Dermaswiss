@@ -1,0 +1,40 @@
+{{ 'talk-landing.css' | asset_url | stylesheet_tag }}
+
+<section class="rc">
+  <div class="rc-inner">
+    <footer class="rc-foot">
+      <p class="rc-foot-tag"><strong>{{ section.settings.tag_strong }}</strong> {{ section.settings.tag_rest }}</p>
+      {%- if section.settings.note != blank -%}
+      <p class="rc-foot-note">{{ section.settings.note }}</p>
+      {%- endif -%}
+    </footer>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Charla — Pie",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag_strong",
+      "label": "Hashtag (negrita)",
+      "default": "#Skin Knowledge"
+    },
+    {
+      "type": "text",
+      "id": "tag_rest",
+      "label": "Resto de la frase",
+      "default": "you can trust"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Nota derecha",
+      "default": "Exclusively for esthetics professionals"
+    }
+  ],
+  "presets": [{ "name": "Charla — Pie" }]
+}
+{% endschema %}
