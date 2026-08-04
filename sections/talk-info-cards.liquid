@@ -1,15 +1,19 @@
 {{ 'talk-landing.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
-  assign soldout = false
   assign ticket = section.settings.ticket_product
   if ticket == blank and section.settings.ticket_handle != blank
     assign ticket = all_products[section.settings.ticket_handle]
   endif
-  if ticket != blank
+  assign tvar = ticket.selected_or_first_available_variant
+  if tvar == blank and ticket != blank
+    assign ticket = all_products[ticket]
     assign tvar = ticket.selected_or_first_available_variant
+  endif
+  assign soldout = false
+  if tvar != blank
     assign qty = tvar.inventory_quantity | default: 0
-    if ticket.empty? or tvar == blank or tvar.available == false or qty <= 0
+    if tvar.available == false or qty <= 0
       assign soldout = true
     endif
   endif

@@ -10,13 +10,17 @@
   if ticket == blank and section.settings.ticket_handle != blank
     assign ticket = all_products[section.settings.ticket_handle]
   endif
+  assign tvar = ticket.selected_or_first_available_variant
+  if tvar == blank and ticket != blank
+    assign ticket = all_products[ticket]
+    assign tvar = ticket.selected_or_first_available_variant
+  endif
   assign soldout = false
   assign configured = false
-  if ticket != blank and ticket.empty? == false
+  if tvar != blank
     assign configured = true
-    assign tvar = ticket.selected_or_first_available_variant
     assign qty = tvar.inventory_quantity | default: 0
-    if tvar == blank or tvar.available == false or qty <= 0
+    if tvar.available == false or qty <= 0
       assign soldout = true
     endif
   endif
