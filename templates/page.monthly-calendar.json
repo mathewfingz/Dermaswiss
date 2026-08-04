@@ -31,10 +31,42 @@
             "event_color": "#db0032",
             "language": "all"
           }
+        },
+        "event_barrera": {
+          "type": "event",
+          "settings": {
+            "title": "El Secreto de la Barrera Cutánea",
+            "event_date": "2026-08-11",
+            "event_type": "Charla Presencial",
+            "price": "20",
+            "city": "Miami",
+            "location": "DermaSwiss, 2806 NW 79th Ave",
+            "registration_link": "/pages/barrera-cutanea",
+            "event_description": "<p>Martes 9:30 a.m. hora del Este · 30 cupos · Exclusivo para profesionales de la estética.</p>",
+            "event_color": "#db0032",
+            "language": "es"
+          }
+        },
+        "event_hiperpigmentacion": {
+          "type": "event",
+          "settings": {
+            "title": "Lo que nadie te enseñó de la Hiperpigmentación",
+            "event_date": "2026-08-18",
+            "event_type": "Charla Presencial",
+            "price": "20",
+            "city": "Miami",
+            "location": "DermaSwiss, 2806 NW 79th Ave",
+            "registration_link": "/pages/hiperpigmentacion",
+            "event_description": "<p>Martes 9:30 a.m. hora del Este · 30 cupos · Exclusivo para profesionales de la estética.</p>",
+            "event_color": "#db0032",
+            "language": "es"
+          }
         }
       },
       "block_order": [
-        "event_DUiHgV"
+        "event_DUiHgV",
+        "event_barrera",
+        "event_hiperpigmentacion"
       ],
       "settings": {
         "heading": "Monthly Calendar",
