@@ -345,3 +345,13 @@
 .f-slideshow flickity-component.flickity-enabled {
   opacity: 1;
 }
+
+/* El slide activo debe recibir clics: Flickity apaga pointer-events en todos los
+   slides con transición fade y solo devuelve el z-index al activo, y .bg-image
+   los apaga otra vez en theme.css. Al arrastrar, .flickity-wrapper.is-pointer-move a
+   los desactiva de nuevo, así que el swipe no navega por accidente. */
+.flickity-enabled.is-fade .flickity-slider > .f-slideshow__slide.is-selected,
+.f-slideshow__slide.is-selected .f-slideshow__slide-mobile,
+.f-slideshow__slide.is-selected .f-slideshow__slide-bg {
+  pointer-events: auto;
+}
