@@ -29,7 +29,7 @@
             "description": "",
             "desc_size": "text-desc-base",
             "button_text_1": "",
-            "button_link_1": "",
+            "button_link_1": "shopify://pages/monthly-calendar",
             "button_style_1": "btn--primary",
             "button_size_1": "",
             "button_text_2": "",
