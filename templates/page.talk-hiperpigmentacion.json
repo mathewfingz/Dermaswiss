@@ -12,9 +12,9 @@
     "hero": {
       "type": "talk-hero",
       "settings": {
-        "eyebrow": "Presencial · Miami",
-        "title_line1": "Lo que nadie te enseñó",
-        "title_line2": "de la Hiperpigmentación",
+        "eyebrow": "Presencial · PUERTO RICO",
+        "title_line1": "Beyond the peel",
+        "title_line2": "",
         "subtitle": "causas, ciencia y tratamiento efectivo",
         "show_helix": true
       }
@@ -26,8 +26,8 @@
           "type": "when",
           "settings": {
             "icon": "calendar",
-            "bold": "Martes",
-            "text": "Agosto 18"
+            "bold": "Domingo",
+            "text": "Septiembre 20"
           }
         },
         "when-time": {
@@ -46,6 +46,7 @@
       "settings": {
         "label": "Speaker",
         "name": "Dr. Miguel Argüelles",
+        "photo": "shopify://shop_images/WhatsApp_Image_2026-08-07_at_16.30.01_1.jpg",
         "photo_asset": "arguelles-lifting.jpg"
       }
     },
@@ -57,9 +58,9 @@
           "settings": {
             "icon": "location",
             "label": "Presencial",
-            "big": "DermaSwiss",
+            "big": "PENDIENTE",
             "big_suffix": "",
-            "sub": "2806 NW 79th Ave\nMiami, FL 33122",
+            "sub": "direccion pendiente",
             "link_text": "Cómo llegar",
             "link_url": "https://maps.google.com/?q=2806+NW+79th+Ave,+Miami,+FL+33122",
             "cta_text": "",
@@ -72,9 +73,9 @@
           "settings": {
             "icon": "price",
             "label": "Inversión",
-            "big": "$20",
+            "big": "150",
             "big_suffix": "USD",
-            "sub": "Exclusivo para profesionales de la estética",
+            "sub": "100 USD REDIMIBLES EN PRODUCTOS",
             "link_text": "",
             "link_url": "",
             "cta_text": "Reserva tu cupo",
@@ -99,7 +100,7 @@
         "ticket_handle": "entrada-hiperpigmentacion",
         "total_cupos": "30",
         "form_title": "Registro",
-        "submit_text": "Reservar mi cupo — pagar $20.00",
+        "submit_text": "Reservar mi cupo — pagar $150",
         "submit_wait": "Llevándote al checkout…",
         "fine_print": "Serás dirigido al checkout seguro de la tienda. Tu registro se confirma con el pago.",
         "note_attr": "Registro — Lo que nadie te enseñó de la hiperpigmentación (Agosto 18)",
