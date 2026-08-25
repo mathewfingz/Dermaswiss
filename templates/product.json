@@ -63,9 +63,9 @@
         "collapsible_tab_FeRFY3": {
   "type": "collapsible_tab",
   "settings": {
-    "heading": "",
+    "heading": "How to use",
     "content": "",
-    "liquid": "{% assign is_seminar = false %}{% for variant in product.variants %}{% if variant.sku == 'Seminars' %}{% assign is_seminar = true %}{% endif %}{% endfor %}{% if is_seminar %}<h3>Día y Horario</h3>{{ product.metafields.custom.dia_y_horario | metafield_tag }}{% else %}<h3>How to use</h3>{{ product.metafields.custom.como_usar | metafield_tag }}{% endif %}"
+    "liquid": "{% assign is_seminar = false %}{% for variant in product.variants %}{% if variant.sku == 'Seminars' %}{% assign is_seminar = true %}{% endif %}{% endfor %}{% if is_seminar %}<strong>Día y Horario</strong><br>{{ product.metafields.custom.dia_y_horario | metafield_tag }}{% else %}{{ product.metafields.custom.como_usar | metafield_tag }}{% endif %}"
   }
 },
         "price": {
