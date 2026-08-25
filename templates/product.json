@@ -61,16 +61,13 @@
   }
 },
         "collapsible_tab_FeRFY3": {
-          "type": "collapsible_tab",
-          "settings": {
-            "icon": "none",
-            "heading": "How to use",
-            "content": "<p>{{ product.metafields.custom.como_usar | metafield_tag }}</p>",
-            "liquid": "",
-            "page": "",
-            "default_open": false
-          }
-        },
+  "type": "collapsible_tab",
+  "settings": {
+    "heading": "",
+    "content": "",
+    "liquid": "{% assign is_seminar = false %}{% for variant in product.variants %}{% if variant.sku == 'Seminars' %}{% assign is_seminar = true %}{% endif %}{% endfor %}{% if is_seminar %}<h3>Día y Horario</h3>{{ product.metafields.custom.dia_y_horario | metafield_tag }}{% else %}<h3>How to use</h3>{{ product.metafields.custom.como_usar | metafield_tag }}{% endif %}"
+  }
+},
         "price": {
           "type": "price",
           "settings": {
