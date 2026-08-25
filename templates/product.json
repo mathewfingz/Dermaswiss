@@ -55,9 +55,9 @@
         "44a0cb66-4d76-437d-a088-4170647fb088": {
   "type": "collapsible_tab",
   "settings": {
-    "heading": "",
+    "heading": "Ingredients",
     "content": "",
-    "liquid": "{% assign is_seminar = false %}{% for variant in product.variants %}{% if variant.sku == 'Seminars' %}{% assign is_seminar = true %}{% endif %}{% endfor %}{% if is_seminar %}<h3>Formato y Dirección</h3>{{ product.metafields.custom.formato_y_direccion | metafield_tag }}{% else %}<h3>Ingredients</h3>{{ product.metafields.custom.ingredientes | metafield_tag }}{% endif %}"
+    "liquid": "{% assign is_seminar = false %}{% for variant in product.variants %}{% if variant.sku == 'Seminars' %}{% assign is_seminar = true %}{% endif %}{% endfor %}{% if is_seminar %}<strong>Formato y Dirección</strong><br>{{ product.metafields.custom.formato_y_direccion | metafield_tag }}{% else %}{{ product.metafields.custom.ingredientes | metafield_tag }}{% endif %}"
   }
 },
         "collapsible_tab_FeRFY3": {
