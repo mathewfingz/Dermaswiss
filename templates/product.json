@@ -57,7 +57,7 @@
   "settings": {
     "heading": "Ingredients",
     "content": "",
-    "liquid": "{% assign is_seminar = false %}{% for variant in product.variants %}{% if variant.sku == 'Seminars' %}{% assign is_seminar = true %}{% endif %}{% endfor %}{% if is_seminar %}<strong>Formato y Dirección</strong><br>{{ product.metafields.custom.formato_y_direccion | metafield_tag }}{% else %}{{ product.metafields.custom.ingredientes | metafield_tag }}{% endif %}"
+    "liquid": "{% assign is_seminar = false %}{% for variant in product.variants %}{% if variant.sku == 'Seminars' %}{% assign is_seminar = true %}{% endif %}{% endfor %}{% if is_seminar %}{{ product.metafields.custom.formato_y_direccion | metafield_tag }}{% else %}{{ product.metafields.custom.ingredientes | metafield_tag }}{% endif %}"
   }
 },
         "collapsible_tab_FeRFY3": {
@@ -65,7 +65,7 @@
   "settings": {
     "heading": "How to use",
     "content": "",
-    "liquid": "{% assign is_seminar = false %}{% for variant in product.variants %}{% if variant.sku == 'Seminars' %}{% assign is_seminar = true %}{% endif %}{% endfor %}{% if is_seminar %}<strong>Día y Horario</strong><br>{{ product.metafields.custom.dia_y_horario | metafield_tag }}{% else %}{{ product.metafields.custom.como_usar | metafield_tag }}{% endif %}"
+    "liquid": "{% assign is_seminar = false %}{% for variant in product.variants %}{% if variant.sku == 'Seminars' %}{% assign is_seminar = true %}{% endif %}{% endfor %}{% if is_seminar %}{{ product.metafields.custom.dia_y_horario | metafield_tag }}{% else %}{{ product.metafields.custom.como_usar | metafield_tag }}{% endif %}"
   }
 },
         "price": {
