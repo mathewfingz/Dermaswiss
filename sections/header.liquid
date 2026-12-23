@@ -66,9 +66,12 @@
     is="basic-header"
   {% endif %}
 >
-  <a href="https://dermaswisspro.com/pages/login-1" class="become-pro-btn">
-    {{ 'layout.header.become_professional' | t | default: 'BECOME A PROFESSIONAL' }}
-  </a>
+  {%- comment -%}Solo visitantes sin sesion: quien ya inicio sesion no necesita registrarse{%- endcomment -%}
+  {%- unless customer -%}
+    <a href="https://dermaswisspro.com/pages/login-1" class="become-pro-btn">
+      {{ 'layout.header.become_professional' | t | default: 'BECOME A PROFESSIONAL' }}
+    </a>
+  {%- endunless -%}
   <div class="f-header__dropdown-backdrop">
     <div class="f-header__dropdown-overlay"></div>
     <div
@@ -428,13 +431,16 @@
                   {% endif %}
                 </div>
               {% endif %}
-              <a
-                class="f-mobile-nav__addons-user-link btn w-full"
-                href="https://dermaswisspro.com/pages/login-1"
-                style="background-color:#B7002C;color:#fff;border-color:#B7002C;margin-bottom:8px;"
-              >
-                <span>{{ 'layout.header.become_professional' | t | default: 'BECOME A PROFESSIONAL' }}</span>
-              </a>
+              {%- comment -%}Solo visitantes sin sesion{%- endcomment -%}
+              {%- unless customer -%}
+                <a
+                  class="f-mobile-nav__addons-user-link btn w-full"
+                  href="https://dermaswisspro.com/pages/login-1"
+                  style="background-color:#B7002C;color:#fff;border-color:#B7002C;margin-bottom:8px;"
+                >
+                  <span>{{ 'layout.header.become_professional' | t | default: 'BECOME A PROFESSIONAL' }}</span>
+                </a>
+              {%- endunless -%}
               {% if shop.customer_accounts_enabled %}
                 <a
                   class="f-mobile-nav__addons-user-link btn btn--primary w-full"

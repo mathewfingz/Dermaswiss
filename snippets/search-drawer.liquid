@@ -143,7 +143,7 @@
                       {%- endif -%}
                       <h3 class="f-predictive-search__item-heading {{ product_title_class }}">{{ product.title }}</h3>
                       {%- if settings.predictive_search_show_price -%}
-                        {% render 'price', product: product, use_variant: true %}
+                        {% render 'price', product: product %}
                       {%- endif -%}
                     </div>
                   </a>

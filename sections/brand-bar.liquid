@@ -60,8 +60,17 @@
     background: rgba(255,255,255,0.04);
   }
 
-  .brand-bar__item--active {
-    background: rgba(255,255,255,0.06);
+  /* Pagina actual: pestana en rojo de marca, imposible de confundir */
+  .brand-bar__item--active,
+  .brand-bar__item--active:hover {
+    background: {{ section.settings.accent_color | default: '#B7002C' }};
+    border-right-color: {{ section.settings.accent_color | default: '#B7002C' }};
+  }
+
+  .brand-bar__item--active .brand-bar__label,
+  .brand-bar__item--active:hover .brand-bar__label {
+    color: #fff;
+    font-weight: 700;
   }
 
   .brand-bar__item img {

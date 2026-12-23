@@ -656,7 +656,12 @@
       "password_confirm": "Confirm password",
       "submit": "Reset password"
     },
-    "return_to_store": "Return to store"
+    "return_to_store": "Return to store",
+    "pending_approval": {
+      "banner": "Your account is not yet approved to see professional pricing.",
+      "short": "Account pending approval",
+      "request_link": "Request access here"
+    }
   },
   "gift_cards": {
     "issued": {

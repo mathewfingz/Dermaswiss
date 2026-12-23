@@ -1,0 +1,2 @@
+{%- comment -%}Texto del bloqueo de precios: cuenta pendiente si hay sesion, si no invita a iniciar sesion{%- endcomment -%}
+{%- if customer -%}{{ 'customer.pending_approval.short' | t }}{%- else -%}{{ 'sections.cart.login_to_see_price' | t }}{%- endif -%}

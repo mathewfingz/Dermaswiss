@@ -117,7 +117,12 @@
     },
     "log_in": "Iniciar sesión",
     "log_out": "Cerrar sesión",
-    "return_to_store": "volver a la tienda"
+    "return_to_store": "volver a la tienda",
+    "pending_approval": {
+      "banner": "Tu cuenta aún no está aprobada para ver precios profesionales.",
+      "short": "Cuenta pendiente de aprobación",
+      "request_link": "Solicita acceso aquí"
+    }
   },
   "templates": {
     "404": {

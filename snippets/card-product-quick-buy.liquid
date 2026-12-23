@@ -1,3 +1,17 @@
+{%- liquid
+  # Acceso B2B: solo clientes con alguna etiqueta de aprobacion (Theme settings > Acceso de clientes, separadas por coma) ven precios y pueden comprar
+  assign approved_tags = settings.approved_customer_tag | default: 'aprobado, wholesale' | downcase | split: ','
+  assign customer_tags_lc = customer.tags | join: ',' | downcase | split: ','
+  assign customer_approved = false
+  if customer
+    for approved_tag in approved_tags
+      assign approved_tag_clean = approved_tag | strip
+      if approved_tag_clean != blank and customer_tags_lc contains approved_tag_clean
+        assign customer_approved = true
+      endif
+    endfor
+  endif
+-%}
 {% liquid
   assign current_lang = request.locale.iso_code | downcase | split: '-' | first
   if current_lang != 'es'
@@ -29,7 +43,7 @@
   data-product-id="{{ product.id }}"
   data-product-title="{{ product.title | escape | downcase }}"
   data-product-sku="{{ selected_variant.sku | escape | downcase }}"
-  {% if customer %}
+  {% if customer_approved %}
   data-current-price="{{ selected_variant.price }}"
   data-current-compare="{{ selected_variant.compare_at_price | default: 0 }}"
   {% endif %}
@@ -78,7 +92,7 @@
   </div>
   <div class="quick-buy-item__cell quick-buy-item__cell--price">
     <div class="quick-buy-item__price" data-price-wrapper>
-      {%- if customer -%}
+      {%- if customer_approved -%}
       <span
         class="quick-buy-item__compare{% unless show_discount %} quick-buy-item__compare--hidden{% endunless %}"
         data-compare-price
@@ -99,12 +113,12 @@
         {% endif %}
       </span>
       {%- else -%}
-        <span class="text-sm">{{ 'sections.cart.login_to_see_price' | t }}</span>
+        <span class="text-sm">{% render 'price-gate-text' %}</span>
       {%- endif -%}
     </div>
   </div>
   <div class="quick-buy-item__cell quick-buy-item__cell--variant">
-    {%- if customer -%}
+    {%- if customer_approved -%}
     {% if product.has_only_default_variant == false %}
       <label class="quick-buy-item__label" for="variant-select-{{ section.id }}-{{ product.id }}">
         {{ 'products.product.select_option' | t }}
@@ -149,7 +163,7 @@
     {%- endif -%}
   </div>
   <div class="quick-buy-item__cell quick-buy-item__cell--quantity">
-    {%- if customer -%}
+    {%- if customer_approved -%}
     <label class="quick-buy-item__label" for="quantity-{{ section.id }}-{{ product.id }}">
       {{ 'products.product.quantity.label' | t }}
     </label>
@@ -183,7 +197,7 @@
     {%- endif -%}
   </div>
   <div class="quick-buy-item__cell quick-buy-item__cell--action">
-    {%- if customer -%}
+    {%- if customer_approved -%}
     <button
       type="submit"
       class="quick-buy-item__add-button btn btn--primary"
@@ -202,8 +216,8 @@
       {% endunless %}
     </span>
     {%- else -%}
-      <a href="https://account.dermaswisspro.com/authentication/login?client_id=82153c0c-1d9c-4f76-9423-b63f135b181c&locale={{ current_lang }}&redirect_uri=%2Fauthentication%2Foauth%2Fauthorize%3Fclient_id%3D82153c0c-1d9c-4f76-9423-b63f135b181c%26locale%3D{{ current_lang }}%26nonce%3D66f8ac46-10e2-4fc3-8d12-9439bac1f13a%26redirect_uri%3Dhttps%253A%252F%252Faccount.dermaswisspro.com%252Fcallback%253Fsource%253Dcore%26region_country%3DUS%26response_type%3Dcode%26scope%3Dopenid%2Bemail%2Bcustomer-account-api%253Afull%26state%3DhWN6jIU22uZhG0HiVpe2tiJG&region_country=US" class="btn btn--black">
-        {{ 'sections.cart.login_to_see_price' | t }}
+      <a href="{% if customer %}{{ settings.access_request_page | default: '/pages/login-1' }}{% else %}{{ routes.account_login_url }}{% endif %}" class="btn btn--black">
+        {% render 'price-gate-text' %}
       </a>
     {%- endif -%}
   </div>

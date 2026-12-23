@@ -1,3 +1,17 @@
+{%- liquid
+  # Acceso B2B: solo clientes con alguna etiqueta de aprobacion (Theme settings > Acceso de clientes, separadas por coma) ven precios y pueden comprar
+  assign approved_tags = settings.approved_customer_tag | default: 'aprobado, wholesale' | downcase | split: ','
+  assign customer_tags_lc = customer.tags | join: ',' | downcase | split: ','
+  assign customer_approved = false
+  if customer
+    for approved_tag in approved_tags
+      assign approved_tag_clean = approved_tag | strip
+      if approved_tag_clean != blank and customer_tags_lc contains approved_tag_clean
+        assign customer_approved = true
+      endif
+    endfor
+  endif
+-%}
 {%- capture size_chart_button -%}
     <modal-opener class="open-size-chart no-js-hidden" data-modal="#PopupModal-SizeChart-{{ section.id }}">
         <button class="btn--link text-sm" aria-label="{{ 'products.product.open_size_chart' | t }}">
@@ -135,7 +149,7 @@
         </div>
       {%- endfor -%}
       <script type="application/json" data-selected-variant>
-        {%- if customer -%}
+        {%- if customer_approved -%}
         {{ product.selected_or_first_available_variant | json }}
         {%- else -%}
           {}
@@ -169,7 +183,7 @@
           >
             {{ variant.title }}
             {%- if variant.available == false %} - {{ 'products.product.sold_out' | t }}{% endif %}
-            {%- if customer -%}
+            {%- if customer_approved -%}
             - {{ variant.price | money | strip_html }}
             {%- endif -%}
           </option>

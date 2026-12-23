@@ -1,7 +1,21 @@
+{%- liquid
+  # Acceso B2B: solo clientes con alguna etiqueta de aprobacion (Theme settings > Acceso de clientes, separadas por coma) ven precios y pueden comprar
+  assign approved_tags = settings.approved_customer_tag | default: 'aprobado, wholesale' | downcase | split: ','
+  assign customer_tags_lc = customer.tags | join: ',' | downcase | split: ','
+  assign customer_approved = false
+  if customer
+    for approved_tag in approved_tags
+      assign approved_tag_clean = approved_tag | strip
+      if approved_tag_clean != blank and customer_tags_lc contains approved_tag_clean
+        assign customer_approved = true
+      endif
+    endfor
+  endif
+-%}
 {%- assign cart_qty = cart | item_count_for_variant: variant.id -%}
 
 {%- capture item_price -%}
-  {%- if customer -%}
+  {%- if customer_approved -%}
   {%- liquid 
     assign volume_pricing_array = variant.quantity_price_breaks | sort: 'quantity' | reverse
     assign variant_price_compare = variant.compare_at_price
@@ -92,7 +106,7 @@
     {%- endif -%}
   </price-per-item>
   {%- else -%}
-    <span class="text-sm">{{ 'sections.cart.login_to_see_price' | t }}</span>
+    <span class="text-sm">{% render 'price-gate-text' %}</span>
   {%- endif -%}
 {%- endcapture -%}
 
@@ -337,10 +351,10 @@
         <div class="variant-item__quantity flex items-center justify-between md:hidden">
           {{- item_quantity -}}
           <span class="md:hidden">
-            {%- if customer -%}
+            {%- if customer_approved -%}
               {{- cart | line_items_for: item | sum: 'original_line_price' | money -}}
             {%- else -%}
-              {{ 'sections.cart.login_to_see_price' | t }}
+              {% render 'price-gate-text' %}
             {%- endif -%}
           </span>
         </div>
@@ -357,10 +371,10 @@
   </td>
 
   <td class="variant-item__totals text-right hidden md:table-cell">
-    {%- if customer -%}
+    {%- if customer_approved -%}
     {{- cart | line_items_for: item | sum: 'original_line_price' | money -}}
     {%- else -%}
-      {{ 'sections.cart.login_to_see_price' | t }}
+      {% render 'price-gate-text' %}
     {%- endif -%}
   </td>
 </tr>

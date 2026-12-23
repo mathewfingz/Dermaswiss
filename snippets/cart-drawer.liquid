@@ -1,3 +1,17 @@
+{%- liquid
+  # Acceso B2B: solo clientes con alguna etiqueta de aprobacion (Theme settings > Acceso de clientes, separadas por coma) ven precios y pueden comprar
+  assign approved_tags = settings.approved_customer_tag | default: 'aprobado, wholesale' | downcase | split: ','
+  assign customer_tags_lc = customer.tags | join: ',' | downcase | split: ','
+  assign customer_approved = false
+  if customer
+    for approved_tag in approved_tags
+      assign approved_tag_clean = approved_tag | strip
+      if approved_tag_clean != blank and customer_tags_lc contains approved_tag_clean
+        assign customer_approved = true
+      endif
+    endfor
+  endif
+-%}
 {% liquid
   assign should_show = true
 
@@ -262,10 +276,10 @@
                 <div class="f-cart-drawer__totals flex justify-between items-center">
                   <h3 class="f-cart-drawer__subtotal h6">{{ 'sections.cart.subtotal' | t }}:</h3>
                   <p class="f-cart-drawer__subtotal-value" data-cart-price>
-                    {%- if customer -%}
+                    {%- if customer_approved -%}
                       {{ total_price }}
                     {%- else -%}
-                      {{ 'sections.cart.login_to_see_price' | t }}
+                      {% render 'price-gate-text' %}
                     {%- endif -%}
                   </p>
                   <p class="visually-hidden" data-price-live-region aria-live="polite" role="status"></p>
@@ -308,7 +322,7 @@
                   {% if settings.cart_drawer_show_view_cart %}
                     <a class="btn btn--secondary" href="{{ routes.cart_url }}">{{ 'sections.cart.view_cart' | t }}</a>
                   {% endif %}
-                  {%- if customer -%}
+                  {%- if customer_approved -%}
                   {% liquid
                     assign min_order_cents = 0
                     assign drawer_checkout_disabled = false
@@ -338,8 +352,8 @@
                     </p>
                   {% endif %}
                   {%- else -%}
-                    <a href="https://account.dermaswisspro.com/authentication/login?client_id=82153c0c-1d9c-4f76-9423-b63f135b181c&locale=en&redirect_uri=%2Fauthentication%2Foauth%2Fauthorize%3Fclient_id%3D82153c0c-1d9c-4f76-9423-b63f135b181c%26locale%3Den%26nonce%3D66f8ac46-10e2-4fc3-8d12-9439bac1f13a%26redirect_uri%3Dhttps%253A%252F%252Faccount.dermaswisspro.com%252Fcallback%253Fsource%253Dcore%26region_country%3DUS%26response_type%3Dcode%26scope%3Dopenid%2Bemail%2Bcustomer-account-api%253Afull%26state%3DhWN6jIU22uZhG0HiVpe2tiJG&region_country=US" class="btn btn--black">
-                      {{ 'sections.cart.login_to_see_price' | t }}
+                    <a href="{% if customer %}{{ settings.access_request_page | default: '/pages/login-1' }}{% else %}{{ routes.account_login_url }}{% endif %}" class="btn btn--black">
+                      {% render 'price-gate-text' %}
                     </a>
                   {%- endif -%}
                 </form>

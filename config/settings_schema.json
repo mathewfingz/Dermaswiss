@@ -1638,5 +1638,28 @@
         "default": "inverse"
       }
     ]
+  },
+  {
+    "name": "Acceso de clientes",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Solo los clientes con alguna de estas etiquetas ven precios y pueden comprar. Los nuevos registros pasan por el formulario de Helium Customer Fields y reciben la etiqueta al ser aprobados."
+      },
+      {
+        "type": "text",
+        "id": "approved_customer_tag",
+        "label": "Etiquetas de cliente aprobado",
+        "default": "aprobado, wholesale",
+        "info": "Separadas por coma, sin distinguir mayúsculas. Debe incluir la etiqueta que asigna Helium al aprobar (hoy: wholesale)."
+      },
+      {
+        "type": "text",
+        "id": "access_request_page",
+        "label": "Página de solicitud de acceso",
+        "default": "/pages/login-1",
+        "info": "Página con el formulario de Helium Customer Fields. Se enlaza desde el aviso de cuenta pendiente."
+      }
+    ]
   }
 ]

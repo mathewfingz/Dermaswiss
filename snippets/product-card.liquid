@@ -1,4 +1,18 @@
 {%- liquid
+  # Acceso B2B: solo clientes con alguna etiqueta de aprobacion (Theme settings > Acceso de clientes, separadas por coma) ven precios y pueden comprar
+  assign approved_tags = settings.approved_customer_tag | default: 'aprobado, wholesale' | downcase | split: ','
+  assign customer_tags_lc = customer.tags | join: ',' | downcase | split: ','
+  assign customer_approved = false
+  if customer
+    for approved_tag in approved_tags
+      assign approved_tag_clean = approved_tag | strip
+      if approved_tag_clean != blank and customer_tags_lc contains approved_tag_clean
+        assign customer_approved = true
+      endif
+    endfor
+  endif
+-%}
+{%- liquid
   assign variant = product.selected_or_first_available_variant
   assign compare_at_price = variant.compare_at_price
   assign price = variant.price
@@ -233,7 +247,7 @@
         </div>
       {% endif %}
       {% unless list_layout %}
-        {% if customer and enable_quick_add or enable_quick_view %}
+        {% if customer_approved and enable_quick_add or enable_quick_view %}
           <div class="product-card__actions{{ actions_class }}">
             {% if enable_quick_add %}
               {%- if product.has_only_default_variant -%}
@@ -413,7 +427,7 @@
           %}
         </div>
       {% endif %}
-      {% if customer and list_layout or is_lookbook %}
+      {% if customer_approved and list_layout or is_lookbook %}
         {% if enable_quick_add or enable_quick_view %}
           {%- liquid
             assign button_class = 'btn--white'

@@ -1,3 +1,17 @@
+{%- liquid
+  # Acceso B2B: solo clientes con alguna etiqueta de aprobacion (Theme settings > Acceso de clientes, separadas por coma) ven precios y pueden comprar
+  assign approved_tags = settings.approved_customer_tag | default: 'aprobado, wholesale' | downcase | split: ','
+  assign customer_tags_lc = customer.tags | join: ',' | downcase | split: ','
+  assign customer_approved = false
+  if customer
+    for approved_tag in approved_tags
+      assign approved_tag_clean = approved_tag | strip
+      if approved_tag_clean != blank and customer_tags_lc contains approved_tag_clean
+        assign customer_approved = true
+      endif
+    endfor
+  endif
+-%}
 <div
   id="CartDrawer-Item-{{ item.index | plus: 1 }}"
   class="f-cart-drawer__item f-cart-item"
@@ -37,7 +51,7 @@
           {{- item.product.title -}}
         </a>
         <div class="f-cart-drawer__product-prices">
-          {%- if customer -%}
+          {%- if customer_approved -%}
             {%- liquid
               assign tag_has_discount = false
               assign tag_discount_price = item.original_line_price
@@ -80,7 +94,7 @@
               <span class="f-cart-drawer__product-price">{{ item.original_line_price | money }}</span>
             {%- endif -%}
           {%- else -%}
-            <span class="f-cart-drawer__product-price text-sm">{{ 'sections.cart.login_to_see_price' | t }}</span>
+            <span class="f-cart-drawer__product-price text-sm">{% render 'price-gate-text' %}</span>
           {%- endif -%}
         </div>
       </div>

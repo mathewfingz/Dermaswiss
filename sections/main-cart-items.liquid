@@ -1,3 +1,17 @@
+{%- liquid
+  # Acceso B2B: solo clientes con alguna etiqueta de aprobacion (Theme settings > Acceso de clientes, separadas por coma) ven precios y pueden comprar
+  assign approved_tags = settings.approved_customer_tag | default: 'aprobado, wholesale' | downcase | split: ','
+  assign customer_tags_lc = customer.tags | join: ',' | downcase | split: ','
+  assign customer_approved = false
+  if customer
+    for approved_tag in approved_tags
+      assign approved_tag_clean = approved_tag | strip
+      if approved_tag_clean != blank and customer_tags_lc contains approved_tag_clean
+        assign customer_approved = true
+      endif
+    endfor
+  endif
+-%}
 {{ 'cart.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
 {{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
@@ -41,7 +55,7 @@
         {%- if shop.customer_accounts_enabled -%}
           <h3 class="f-cart__login-title h5">{{ 'sections.cart.login.title' | t }}</h3>
           <p class="f-cart__login-paragraph text-subtext">
-            {{ 'sections.cart.login.paragraph_html' | t: link: 'https://account.dermaswisspro.com/authentication/login?client_id=82153c0c-1d9c-4f76-9423-b63f135b181c&locale=en&redirect_uri=%2Fauthentication%2Foauth%2Fauthorize%3Fclient_id%3D82153c0c-1d9c-4f76-9423-b63f135b181c%26locale%3Den%26nonce%3D66f8ac46-10e2-4fc3-8d12-9439bac1f13a%26redirect_uri%3Dhttps%253A%252F%252Faccount.dermaswisspro.com%252Fcallback%253Fsource%253Dcore%26region_country%3DUS%26response_type%3Dcode%26scope%3Dopenid%2Bemail%2Bcustomer-account-api%253Afull%26state%3DhWN6jIU22uZhG0HiVpe2tiJG&region_country=US' }}
+            {{ 'sections.cart.login.paragraph_html' | t: link: routes.account_login_url }}
           </p>
         {%- endif -%}
       </div>
@@ -98,7 +112,7 @@
 
                         <a href="{{ item.url }}" class="f-cart-item__name h6 text-product-title font-{{ settings.pcard_title_font }}">{{ item.product.title | escape }}</a>
                         <div class="f-cart-item__price-wrapper">
-                          {%- if customer -%}
+                          {%- if customer_approved -%}
                           {%- if item.original_price != item.final_price -%}
                             <div class="f-cart-item__discounted-prices">
                               <span class="visually-hidden">
@@ -121,7 +135,7 @@
                             {%- endif -%}
                           {%- else -%}
                             <div class="product-option text-sm">
-                              {{ 'sections.cart.login_to_see_price' | t }}
+                              {% render 'price-gate-text' %}
                             </div>
                           {%- endif -%}
                         </div>
@@ -210,7 +224,7 @@
 
                       <td class="f-cart-item__totals right md:hidden">
                         <div class="f-cart-item__price-wrapper">
-                          {%- if customer -%}
+                          {%- if customer_approved -%}
                             {%- liquid
                               assign tag_has_discount = false
                               assign tag_discount_price = item.original_line_price
@@ -246,7 +260,7 @@
                             {%- endif -%}
                           {%- else -%}
                             <span class="price price--end text-sm">
-                              {{ 'sections.cart.login_to_see_price' | t }}
+                              {% render 'price-gate-text' %}
                             </span>
                           {%- endif -%}
 
@@ -287,7 +301,7 @@
 
                       <td class="f-cart-item__totals right md-down:hidden">
                         <div class="f-cart-item__price-wrapper">
-                          {%- if customer -%}
+                          {%- if customer_approved -%}
                             {%- liquid
                               assign tag_has_discount = false
                               assign tag_discount_price = item.original_line_price
@@ -323,7 +337,7 @@
                             {%- endif -%}
                           {%- else -%}
                             <span class="f-cart-item__price f-cart-item__price--end text-sm">
-                              {{ 'sections.cart.login_to_see_price' | t }}
+                              {% render 'price-gate-text' %}
                             </span>
                           {%- endif -%}
                           {%- if item.variant.available and item.unit_price_measurement -%}
