@@ -20,13 +20,28 @@
         "event_DUiHgV": {
           "type": "event",
           "settings": {
-            "title": "Nuevo Curso",
-            "event_date": "2026-08-18",
-            "event_type": "Seminar",
-            "price": "40",
+            "title": "Beyond the peel - Análisis, Criterio y Adaptación Profesional",
+            "event_date": "2026-11-02",
+            "event_type": "SKIN KNOWLEDGE TOUR",
+            "price": "$25",
+            "city": "Miami",
+            "location": "Presencial - MIAMI",
+            "registration_link": "https://education.dermaswiss.com/beyond-the-peel-miami-noviembre",
+            "event_description": "",
+            "event_color": "#db0032",
+            "language": "all"
+          }
+        },
+        "event_3khHfk": {
+          "type": "event",
+          "settings": {
+            "title": "The Holiday Skin Menu - Tratamientos para la temporada de fiestas",
+            "event_date": "2026-11-09",
+            "event_type": "SKIN KNOWLEDGE ONLINE",
+            "price": "FREE",
             "city": "",
-            "location": "",
-            "registration_link": "",
+            "location": "Online",
+            "registration_link": "https://education.dermaswiss.com/the-holiday-skin-menu",
             "event_description": "",
             "event_color": "#db0032",
             "language": "all"
@@ -35,14 +50,14 @@
         "event_barrera": {
           "type": "event",
           "settings": {
-            "title": "El Secreto de la Barrera Cutánea",
-            "event_date": "2026-08-11",
-            "event_type": "Charla Presencial",
-            "price": "20",
+            "title": "Peel x Plus Nivel Básico",
+            "event_date": "2026-11-10",
+            "event_type": "SKIN KNOWLEDGE ONSITE",
+            "price": "$25",
             "city": "Miami",
-            "location": "DermaSwiss, 2806 NW 79th Ave",
-            "registration_link": "/pages/barrera-cutanea",
-            "event_description": "<p>Martes 9:30 a.m. hora del Este · 30 cupos · Exclusivo para profesionales de la estética.</p>",
+            "location": "Presencial - MIAMI",
+            "registration_link": "https://education.dermaswiss.com/peeling-nivel-inicial-nov10",
+            "event_description": "",
             "event_color": "#db0032",
             "language": "all"
           }
@@ -50,14 +65,44 @@
         "event_hiperpigmentacion": {
           "type": "event",
           "settings": {
-            "title": "Lo que nadie te enseñó de la Hiperpigmentación",
-            "event_date": "2026-08-18",
-            "event_type": "Charla Presencial",
-            "price": "20",
-            "city": "Miami",
-            "location": "DermaSwiss, 2806 NW 79th Ave",
-            "registration_link": "/pages/hiperpigmentacion",
-            "event_description": "<p>Martes 9:30 a.m. hora del Este · 30 cupos · Exclusivo para profesionales de la estética.</p>",
+            "title": "Melasma 360° - Reset Pigmentario",
+            "event_date": "2026-11-16",
+            "event_type": "SKIN KNOWLEDGE TOUR",
+            "price": "$25",
+            "city": "Houston",
+            "location": "Presencial - Houston",
+            "registration_link": "https://education.dermaswiss.com/melasma-tour-noviembr",
+            "event_description": "",
+            "event_color": "#db0032",
+            "language": "all"
+          }
+        },
+        "event_GNBqjD": {
+          "type": "event",
+          "settings": {
+            "title": "Microcurrent In Practice",
+            "event_date": "2026-11-18",
+            "event_type": "SKIN KNOWLEDGE ONLINE",
+            "price": "$25",
+            "city": "",
+            "location": "Online",
+            "registration_link": "https://education.dermaswiss.com/microcurrent-in-practice",
+            "event_description": "",
+            "event_color": "#db0032",
+            "language": "all"
+          }
+        },
+        "event_fall_oct6": {
+          "type": "event",
+          "settings": {
+            "title": "Longevidad Cutánea: La ciencia detrás de la innovación",
+            "event_date": "2026-11-23",
+            "event_type": "SKIN KNOWLEDGE ONLINE",
+            "price": "$40",
+            "city": "",
+            "location": "Online",
+            "registration_link": "https://education.dermaswiss.com/longevidad-cutanea-nov23",
+            "event_description": "",
             "event_color": "#db0032",
             "language": "all"
           }
@@ -65,12 +110,15 @@
       },
       "block_order": [
         "event_DUiHgV",
+        "event_3khHfk",
         "event_barrera",
-        "event_hiperpigmentacion"
+        "event_hiperpigmentacion",
+        "event_GNBqjD",
+        "event_fall_oct6"
       ],
       "settings": {
         "heading": "Monthly Calendar",
-        "description": "<p>Stay up to date with our upcoming events and professional programs.\"</p>",
+        "description": "<p>Stay up to date with our upcoming events and professional programs.</p>",
         "month_font_size": 30,
         "date_title_spacing": 15
       }

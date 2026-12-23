@@ -1,3 +1,11 @@
+{%- liquid
+  assign only_locale = section.settings.only_locale | strip | downcase
+  assign show_for_locale = true
+  if only_locale != blank and only_locale != request.locale.iso_code
+    assign show_for_locale = false
+  endif
+-%}
+{%- if show_for_locale -%}
 {{ 'slideshow-component.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign section_id = section.settings.custom_id | default: section.id
@@ -20,6 +28,9 @@
     assign first_block = section.blocks.first
     assign aspect_ratio = first_block.settings.background.aspect_ratio | default: 2.333
     assign aspect_ratio_mobile = first_block.settings.mb_background.aspect_ratio | default: 1.778
+    if first_block.type == 'video' and first_block.settings.shopify_video != blank
+      assign aspect_ratio = first_block.settings.shopify_video.aspect_ratio | default: aspect_ratio
+    endif
   endif
 
   assign is_page_dots = false
@@ -125,18 +136,7 @@
             {% when 'slide' %}
               {% liquid
                 assign bs = block.settings
-                assign background = bs.background
                 assign mb_background = bs.mb_background
-                
-                if request.locale.iso_code == 'es'
-                  if bs.background_es != blank
-                    assign background = bs.background_es
-                  endif
-                  if bs.mb_background_es != blank
-                    assign mb_background = bs.mb_background_es
-                  endif
-                endif
-
                 assign image_overlay_opacity = block.settings.image_overlay_opacity
               %}
               <div
@@ -148,7 +148,7 @@
                 tabindex="-1"
                 {{ block.shopify_attributes }}
               >
-                {% if background == blank %}
+                {% if block.settings.background == blank %}
                   <div class="f-slideshow__slide-placeholder h-full{% if mb_background != blank %} hidden md:block{% endif %}{% if animated and section.settings.enable_bg_zoom_effect %} bg-image__animation{% endif %}">
                     {% capture current %}{% cycle 1, 2 %}{% endcapture %}
                     {{
@@ -160,23 +160,23 @@
                 {% else %}
                   <div class="f-slideshow__slide-bg bg-image{% if mb_background != blank %} hidden md:block{% endif %}{% if animated and section.settings.enable_bg_zoom_effect %} bg-image__animation{% endif %}">
                     {%- liquid
-                      assign image_height = background.width | divided_by: background.aspect_ratio
+                      assign image_height = bs.background.width | divided_by: bs.background.aspect_ratio
                       assign loading = 'lazy'
                       assign fetchpriority = 'low'
                       if forloop.index == 1 and section.index < 2
                         assign loading = 'eager'
                         assign fetchpriority = 'high'
                       endif
-                      assign alt = background.alt | default: shop.name | escape
+                      assign alt = bs.background.alt | default: shop.name | escape
                     -%}
                     {% if bs.image_link != blank %}
                       <a href="{{ bs.image_link }}" class="block">
                         {{
-                          background
+                          bs.background
                           | image_url: width: 1500
                           | image_tag:
                             loading: loading,
-                            width: background.width,
+                            width: bs.background.width,
                             height: image_height,
                             fetchpriority: fetchpriority,
                             sizes: '100vw',
@@ -186,11 +186,11 @@
                       </a>
                     {% else %}
                       {{
-                        background
+                        bs.background
                         | image_url: width: 1500
                         | image_tag:
                           loading: loading,
-                          width: background.width,
+                          width: bs.background.width,
                           height: image_height,
                           fetchpriority: fetchpriority,
                           sizes: '100vw',
@@ -260,6 +260,26 @@
                 tabindex="-1"
                 {{ block.shopify_attributes }}
               >
+                {%- assign slide_video = block.settings.shopify_video -%}
+                {%- if slide_video.preview_image != blank -%}
+                  <div class="f-slideshow__slide-bg bg-image">
+                    {%- liquid
+                      assign loading = 'lazy'
+                      if forloop.index == 1 and section.index < 2
+                        assign loading = 'eager'
+                      endif
+                    -%}
+                    {{
+                      slide_video.preview_image
+                      | image_url: width: 1500
+                      | image_tag:
+                        loading: loading,
+                        sizes: '100vw',
+                        widths: '750, 1100, 1500, 2000, 2560',
+                        alt: block.settings.video_alt_text
+                    }}
+                  </div>
+                {%- endif -%}
                 <deferred-media
                   data-type="{{ block.settings.video_type }}"
                   class="f-video__bg{% if animated and section.settings.enable_bg_zoom_effect %} bg-image__animation{% endif %}"
@@ -272,8 +292,14 @@
                   ></button>
                   <template>
                     {% liquid
-                      assign video_sources = block.settings.shopify_video.sources[1]
-                      assign video_url = video_sources.url
+                      assign video_url = ''
+                      assign best_width = 0
+                      for video_source in block.settings.shopify_video.sources
+                        if video_source.format == 'mp4' and video_source.width > best_width
+                          assign best_width = video_source.width
+                          assign video_url = video_source.url
+                        endif
+                      endfor
                       if request.design_mode and video_url == blank
                         assign video_url = 'https://cdn.shopify.com/videos/c/o/v/fbb140fd46e3429eba459e1549dbbe38.mp4'
                       endif
@@ -288,6 +314,14 @@
                     ></video>
                   </template>
                 </deferred-media>
+                {%- if block.settings.video_link != blank -%}
+                  <a
+                    href="{{ block.settings.video_link }}"
+                    class="f-slideshow__video-link"
+                    style="position: absolute; inset: 0; z-index: 1; display: block;"
+                    aria-label="{{ block.settings.video_alt_text | default: shop.name | escape }}"
+                  ></a>
+                {%- endif -%}
                 {% if block.settings.image_overlay_opacity > 0 %}
                   <div
                     class="f-slideshow__overlay bg-overlay"
@@ -317,30 +351,6 @@
         {% for block in section.blocks %}
           {% liquid
             assign bs = block.settings
-            assign title = bs.title
-            assign subheading = bs.subheading
-            assign description = bs.description
-            assign button_text_1 = bs.button_text_1
-            assign button_text_2 = bs.button_text_2
-
-            if request.locale.iso_code == 'es'
-              if bs.title_es != blank
-                assign title = bs.title_es
-              endif
-              if bs.subheading_es != blank
-                assign subheading = bs.subheading_es
-              endif
-              if bs.description_es != blank
-                assign description = bs.description_es
-              endif
-              if bs.button_text_1_es != blank
-                assign button_text_1 = bs.button_text_1_es
-              endif
-              if bs.button_text_2_es != blank
-                assign button_text_2 = bs.button_text_2_es
-              endif
-            endif
-
             assign text_color = bs.text_color
             assign text_alignment = bs.text_alignment
             assign desc_size = bs.desc_size
@@ -366,12 +376,12 @@
               class="f-slideshow__content f-text-blocks hidden text-{{ text_alignment_mobile }} sm:text-{{ text_alignment }}"
               style="--slide-content-text-color: {{ text_color }};"
             >
-              {% unless subheading == blank %}
+              {% unless block.settings.subheading == blank %}
                 <div class="f-slideshow__subtitle text-subheading">
-                  {{ subheading }}
+                  {{ block.settings.subheading }}
                 </div>
               {% endunless %}
-              {% unless title == blank %}
+              {% unless block.settings.title == blank %}
                 <h2
                   class="f-slideshow__title {{ block.settings.heading_size }}"
                   {% if block.settings.heading_color != blank
@@ -380,12 +390,12 @@
                     style="color: {{ block.settings.heading_color }};"
                   {% endif %}
                 >
-                  {{ title }}
+                  {{ block.settings.title }}
                 </h2>
               {% endunless %}
-              {% unless description == blank %}
+              {% unless block.settings.description == blank %}
                 <div class="f-slideshow__description {{ desc_size }}">
-                  {{ description }}
+                  {{ block.settings.description }}
                 </div>
               {% endunless %}
               <div class="f-slideshow__btn-group f-text-blocks__btn pointer-events-auto">
@@ -399,7 +409,7 @@
                     assign button_style_2 = 'btn--primary'
                   endif
                 %}
-                {% unless button_text_1 == blank %}
+                {% unless block.settings.button_text_1 == blank %}
                   <div class="f-slideshow__btn f-slideshow__btn-first">
                     <a
                       href="{{ block.settings.button_link_1 | default: "#" }}"
@@ -408,11 +418,11 @@
                       {% endif %}
                       class="btn {{ button_style_1 }} {{ block.settings.button_size_1 }}"
                     >
-                      {{ button_text_1 }}
+                      {{ block.settings.button_text_1 }}
                     </a>
                   </div>
                 {% endunless %}
-                {% unless button_text_2 == blank %}
+                {% unless block.settings.button_text_2 == blank %}
                   <div class="f-slideshow__btn f-slideshow__btn-second">
                     <a
                       href="{{ block.settings.button_link_2 | default: "#" }}"
@@ -421,7 +431,7 @@
                       {% endif %}
                       class="btn {{ button_style_2 }} {{ block.settings.button_size_2 }}"
                     >
-                      {{ button_text_2 }}
+                      {{ block.settings.button_text_2 }}
                     </a>
                   </div>
                 {% endunless %}
@@ -433,6 +443,7 @@
     </slideshow-component>
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {
@@ -638,6 +649,12 @@
       "label": "t:sections.common.custom_attr.custom_class"
     },
     {
+      "type": "text",
+      "id": "only_locale",
+      "label": "Mostrar solo en este idioma",
+      "info": "Código del idioma: en o es. Vacío = todos los idiomas."
+    },
+    {
       "type": "header",
       "content": "t:settings_schema.animations.header.content"
     },
@@ -661,21 +678,9 @@
         },
         {
           "type": "image_picker",
-          "id": "background_es",
-          "label": "Imagen para Escritorio (Español)",
-          "info": "Opcional. Se mostrará en español si se proporciona."
-        },
-        {
-          "type": "image_picker",
           "id": "mb_background",
           "label": "t:sections.slideshow.blocks.slide_item.settings.image_mobile.label",
           "info": "t:sections.slideshow.blocks.slide_item.settings.image_mobile.info"
-        },
-        {
-          "type": "image_picker",
-          "id": "mb_background_es",
-          "label": "Imagen para Móvil (Español)",
-          "info": "Opcional. Se mostrará en español si se proporciona."
         },
         {
           "type": "url",
@@ -774,11 +779,6 @@
           "default": "Image slide"
         },
         {
-          "type": "inline_richtext",
-          "id": "title_es",
-          "label": "Título (Español)"
-        },
-        {
           "type": "select",
           "id": "heading_size",
           "default": "h2",
@@ -818,20 +818,10 @@
           "label": "t:sections.common.header.subheading"
         },
         {
-          "type": "text",
-          "id": "subheading_es",
-          "label": "Subtítulo (Español)"
-        },
-        {
           "type": "richtext",
           "id": "description",
           "label": "t:sections.common.header.description",
           "default": "<p>Tell your brand's story through images</p>"
-        },
-        {
-          "type": "richtext",
-          "id": "description_es",
-          "label": "Descripción (Español)"
         },
         {
           "type": "select",
@@ -862,11 +852,6 @@
           "id": "button_text_1",
           "label": "t:sections.common.button.button_label.label",
           "default": "Button label"
-        },
-        {
-          "type": "text",
-          "id": "button_text_1_es",
-          "label": "Texto del Botón 1 (Español)"
         },
         {
           "type": "url",
@@ -922,11 +907,6 @@
           "content": "t:sections.slideshow.blocks.slide_item.settings.header_button_2.content"
         },
         {
-        {
-          "type": "text",
-          "id": "button_text_2_es",
-          "label": "Texto del Botón 2 (Español)"
-        },
           "type": "text",
           "id": "button_text_2",
           "label": "t:sections.common.button.button_label.label"
@@ -995,6 +975,11 @@
           "type": "text",
           "id": "video_alt_text",
           "label": "t:sections.slideshow.blocks.slide_video.settings.video_alt"
+        },
+        {
+          "type": "url",
+          "id": "video_link",
+          "label": "Enlace del video"
         },
         {
           "type": "range",
@@ -1087,11 +1072,6 @@
           "default": "Video slide"
         },
         {
-          "type": "inline_richtext",
-          "id": "title_es",
-          "label": "Título (Español)"
-        },
-        {
           "type": "select",
           "id": "heading_size",
           "default": "h1",
@@ -1126,11 +1106,6 @@
           "info": "t:sections.common.heading_color.info"
         },
         {
-        {
-          "type": "text",
-          "id": "subheading_es",
-          "label": "Subtítulo (Español)"
-        },
           "type": "text",
           "id": "subheading",
           "label": "t:sections.common.header.subheading"
@@ -1138,11 +1113,6 @@
         {
           "type": "richtext",
           "id": "description",
-        {
-          "type": "richtext",
-          "id": "description_es",
-          "label": "Descripción (Español)"
-        },
           "label": "t:sections.common.header.description",
           "default": "<p>Tell your brand's story through images</p>"
         },
@@ -1173,11 +1143,6 @@
         {
           "type": "text",
           "id": "button_text_1",
-        {
-          "type": "text",
-          "id": "button_text_1_es",
-          "label": "Texto del Botón 1 (Español)"
-        },
           "label": "t:sections.common.button.button_label.label",
           "default": "Button label"
         },
@@ -1237,11 +1202,6 @@
         {
           "type": "text",
           "id": "button_text_2",
-        {
-          "type": "text",
-          "id": "button_text_2_es",
-          "label": "Texto del Botón 2 (Español)"
-        },
           "label": "t:sections.common.button.button_label.label"
         },
         {

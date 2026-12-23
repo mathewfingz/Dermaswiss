@@ -1,3 +1,17 @@
+{%- liquid
+  # Acceso B2B: solo clientes con alguna etiqueta de aprobacion (Theme settings > Acceso de clientes, separadas por coma) ven precios y pueden comprar
+  assign approved_tags = settings.approved_customer_tag | default: 'aprobado, wholesale' | downcase | split: ','
+  assign customer_tags_lc = customer.tags | join: ',' | downcase | split: ','
+  assign customer_approved = false
+  if customer
+    for approved_tag in approved_tags
+      assign approved_tag_clean = approved_tag | strip
+      if approved_tag_clean != blank and customer_tags_lc contains approved_tag_clean
+        assign customer_approved = true
+      endif
+    endfor
+  endif
+-%}
 <!doctype html>
 {%- liquid
   assign enable_rtl = settings.enable_rtl
@@ -152,7 +166,7 @@
 
 {{ content_for_header }}
 
-    {%- unless customer -%}
+    {%- unless customer_approved -%}
       <script>
         // Security: Clear price data from global objects for non-logged in users
         document.addEventListener('DOMContentLoaded', function() {
@@ -194,6 +208,30 @@
   {% include 'pagefly-app-header' %}</head>
 
   <body class="template-{{ template.name | handle }} {{ template.name }}-{{ template.suffix }}">
+    {%- if customer and customer_approved == false -%}
+      <div class="f-account-pending" role="status">
+        {{ 'customer.pending_approval.banner' | t }}
+        <a href="{{ settings.access_request_page | default: '/pages/login-1' }}">{{ 'customer.pending_approval.request_link' | t }}</a>
+      </div>
+      <style>.f-account-pending{background:#1a1a1a;color:#fff;text-align:center;padding:10px 16px;font-size:14px}.f-account-pending a{color:#fff;text-decoration:underline;margin-left:6px}</style>
+      {%- comment -%}
+        BLOQUEO TOTAL: cliente con sesion pero sin aprobar solo puede ver el
+        formulario de solicitud. Cualquier otra pagina lo devuelve alli.
+        Se permiten /account (para cerrar sesion) y /policies (legales).
+      {%- endcomment -%}
+      <script>
+        (function () {
+          if (window.Shopify && window.Shopify.designMode) return; // no romper el editor de temas
+          var destino = {{ settings.access_request_page | default: '/pages/login-1' | json }};
+          var ancla = document.createElement('a'); ancla.href = destino;
+          var meta = ancla.pathname.replace(/\/+$/, '');
+          var actual = window.location.pathname.replace(/\/+$/, '');
+          if (actual === meta) return;                                  // ya esta en el formulario
+          if (/^\/(account|policies|challenge|tools)(\/|$)/.test(actual)) return;
+          window.location.replace(destino);
+        })();
+      </script>
+    {%- endif -%}
     {% comment %} Custom metafield for body tag like GTag tracking {% endcomment %}
     {{ shop.metafields.foxtheme.code_body.value }}
     {%- if settings.page_transition -%}

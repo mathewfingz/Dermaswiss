@@ -62,7 +62,7 @@
         "brand_pro": {
           "type": "brand",
           "settings": {
-            "label": "Dermaswiss Pro",
+            "label": "Professional",
             "link": "https://www.dermaswisspro.com",
             "active": true,
             "new_tab": false
@@ -73,7 +73,7 @@
           "settings": {
             "label": "Education",
             "link": "https://education.dermaswiss.com/",
-            "active": true,
+            "active": false,
             "new_tab": false
           }
         },
@@ -82,13 +82,14 @@
           "settings": {
             "label": "Personal Use",
             "link": "https://www.dermaswiss.com",
-            "active": true,
+            "active": false,
             "new_tab": false
           }
         }
       },
       "block_order": [
         "brand_retail",
+        "brand_pro",
         "brand_edu"
       ],
       "settings": {

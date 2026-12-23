@@ -53,21 +53,21 @@
           }
         },
         "44a0cb66-4d76-437d-a088-4170647fb088": {
-  "type": "collapsible_tab",
-  "settings": {
-    "heading": "Ingredients",
-    "content": "",
-    "liquid": "{% assign is_seminar = false %}{% for variant in product.variants %}{% if variant.sku == 'Seminars' %}{% assign is_seminar = true %}{% endif %}{% endfor %}{% if is_seminar %}{{ product.metafields.custom.formato_y_direccion | metafield_tag }}{% else %}{{ product.metafields.custom.ingredientes | metafield_tag }}{% endif %}"
-  }
-},
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Ingredients",
+            "content": "",
+            "liquid": "{% assign is_seminar = false %}{% for variant in product.variants %}{% if variant.sku == 'Seminars' %}{% assign is_seminar = true %}{% endif %}{% endfor %}{% if is_seminar %}{{ product.metafields.custom.formato_y_direccion | metafield_tag }}{% else %}{{ product.metafields.custom.ingredientes | metafield_tag }}{% endif %}"
+          }
+        },
         "collapsible_tab_FeRFY3": {
-  "type": "collapsible_tab",
-  "settings": {
-    "heading": "How to use",
-    "content": "",
-    "liquid": "{% assign is_seminar = false %}{% for variant in product.variants %}{% if variant.sku == 'Seminars' %}{% assign is_seminar = true %}{% endif %}{% endfor %}{% if is_seminar %}{{ product.metafields.custom.dia_y_horario | metafield_tag }}{% else %}{{ product.metafields.custom.como_usar | metafield_tag }}{% endif %}"
-  }
-},
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "How to use",
+            "content": "",
+            "liquid": "{% assign is_seminar = false %}{% for variant in product.variants %}{% if variant.sku == 'Seminars' %}{% assign is_seminar = true %}{% endif %}{% endfor %}{% if is_seminar %}{{ product.metafields.custom.dia_y_horario | metafield_tag }}{% else %}{{ product.metafields.custom.como_usar | metafield_tag }}{% endif %}"
+          }
+        },
         "price": {
           "type": "price",
           "settings": {
@@ -118,18 +118,6 @@
             "show_gift_card_recipient": true
           }
         },
-        "0202d9f6-9275-431a-be80-93368ef98507": {
-          "type": "collapsible_tab",
-          "disabled": true,
-          "settings": {
-            "icon": "none",
-            "heading": "PROFILE",
-            "content": "",
-            "liquid": "",
-            "page": "",
-            "default_open": false
-          }
-        },
         "complementary_WGHcVt": {
           "type": "complementary",
           "settings": {
@@ -156,6 +144,17 @@
             "page": "product-shipping-return",
             "default_open": false
           }
+        },
+        "collapsible_tab_whats_included": {
+          "type": "collapsible_tab",
+          "settings": {
+            "icon": "none",
+            "heading": "What's included",
+            "content": "",
+            "liquid": "{{ product.metafields.custom.whats_included | metafield_tag }}",
+            "page": "",
+            "default_open": false
+          }
         }
       },
       "block_order": [
@@ -165,6 +164,7 @@
         "richtext_jHDazn",
         "richtext_B3EcpN",
         "collapsible_tab_YfYLeV",
+        "collapsible_tab_whats_included",
         "44a0cb66-4d76-437d-a088-4170647fb088",
         "collapsible_tab_FeRFY3",
         "price",
@@ -174,7 +174,6 @@
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
-        "0202d9f6-9275-431a-be80-93368ef98507",
         "complementary_WGHcVt",
         "0eccc6ff-be1a-4dae-b8a8-e7de214e7f57"
       ],

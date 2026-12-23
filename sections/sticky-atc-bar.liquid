@@ -1,3 +1,20 @@
+{%- liquid
+  # Acceso B2B: la barra fija de compra solo se muestra a clientes con alguna etiqueta de aprobacion
+  # (Theme settings > Acceso de clientes). Sin esto, a visitantes sin aprobar la barra les aparece fija
+  # con selector de talla y "Anadir a la cesta" porque la ficha no tiene el formulario principal.
+  assign approved_tags = settings.approved_customer_tag | default: 'aprobado, wholesale' | downcase | split: ','
+  assign customer_tags_lc = customer.tags | join: ',' | downcase | split: ','
+  assign customer_approved = false
+  if customer
+    for approved_tag in approved_tags
+      assign approved_tag_clean = approved_tag | strip
+      if approved_tag_clean != blank and customer_tags_lc contains approved_tag_clean
+        assign customer_approved = true
+      endif
+    endfor
+  endif
+-%}
+{%- if customer_approved -%}
 {{ 'sticky-atc-bar.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign container = section.settings.container
@@ -159,6 +176,8 @@
     </script>
   </div>
 </div>
+{%- endif -%}
+
 {% schema %}
 {
   "name": "t:sections.sticky-atc-bar.name",

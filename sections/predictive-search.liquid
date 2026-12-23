@@ -1,3 +1,17 @@
+{%- liquid
+  # Acceso B2B: solo clientes con alguna etiqueta de aprobacion (Theme settings > Acceso de clientes, separadas por coma) ven precios y pueden comprar
+  assign approved_tags = settings.approved_customer_tag | default: 'aprobado, wholesale' | downcase | split: ','
+  assign customer_tags_lc = customer.tags | join: ',' | downcase | split: ','
+  assign customer_approved = false
+  if customer
+    for approved_tag in approved_tags
+      assign approved_tag_clean = approved_tag | strip
+      if approved_tag_clean != blank and customer_tags_lc contains approved_tag_clean
+        assign customer_approved = true
+      endif
+    endfor
+  endif
+-%}
 {%- if predictive_search.performed -%}
   {% liquid
     assign product_title_class = 'text-product-title font-' | append: settings.pcard_title_font
@@ -94,10 +108,10 @@
                     <div class="f-predictive-search__item-vendor text-subtext">{{ product.vendor }}</div>
                   {%- endif -%}
                   <h3 class="f-predictive-search__item-heading {{ product_title_class }}">{{ product.title }}</h3>
-                  {%- if settings.predictive_search_show_price and customer -%}
-                    {% render 'price', product: product, use_variant: true %}
+                  {%- if settings.predictive_search_show_price and customer_approved -%}
+                    {% render 'price', product: product %}
                   {%- elsif settings.predictive_search_show_price -%}
-                    <span class="text-xs color-foreground-secondary">{{ 'sections.cart.login_to_see_price' | t }}</span>
+                    <span class="text-xs color-foreground-secondary">{% render 'price-gate-text' %}</span>
                   {%- endif -%}
                 </div>
               </a>

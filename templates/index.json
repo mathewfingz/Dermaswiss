@@ -12,6 +12,32 @@
     "slideshow_YBLRK3": {
       "type": "slideshow",
       "blocks": {
+        "slide_lne_m_en": {
+          "type": "slide",
+          "settings": {
+            "background": "shopify://shop_images/lne-best-of-the-best-2027-banner-en.png",
+            "mb_background": "shopify://shop_images/lne-best-of-the-best-2027-mobile-en.png",
+            "image_link": "https://lneonline.com/best-of-the-best-poll-2027/#Peptides",
+            "image_overlay_opacity": 0,
+            "content_position": "center",
+            "text_alignment": "center",
+            "text_color": "#000000",
+            "title": "",
+            "heading_size": "h2",
+            "heading_color": "",
+            "subheading": "",
+            "description": "",
+            "desc_size": "text-desc-base",
+            "button_text_1": "",
+            "button_link_1": "",
+            "button_style_1": "btn--primary",
+            "button_size_1": "",
+            "button_text_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary",
+            "button_size_2": ""
+          }
+        },
         "slide_LH9mYw": {
           "type": "slide",
           "settings": {
@@ -66,6 +92,7 @@
         }
       },
       "block_order": [
+        "slide_lne_m_en",
         "slide_LH9mYw",
         "slide_G7HP8H"
       ],
@@ -84,8 +111,116 @@
         "text_alignment_mobile": "center",
         "accessibility_info": "Slideshow about our brand",
         "custom_id": "",
-        "custom_class": "",
-        "enable_bg_zoom_effect": false
+        "custom_class": "md:hidden",
+        "enable_bg_zoom_effect": false,
+        "only_locale": "en"
+      }
+    },
+    "slideshow_mobile_es": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_lne_m_es": {
+          "type": "slide",
+          "settings": {
+            "background": "shopify://shop_images/lne-best-of-the-best-2027-banner-es.png",
+            "mb_background": "shopify://shop_images/lne-best-of-the-best-2027-mobile-es.png",
+            "image_link": "https://lneonline.com/best-of-the-best-poll-2027/#Peptides",
+            "image_overlay_opacity": 0,
+            "content_position": "center",
+            "text_alignment": "center",
+            "text_color": "#000000",
+            "title": "",
+            "heading_size": "h2",
+            "heading_color": "",
+            "subheading": "",
+            "description": "",
+            "desc_size": "text-desc-base",
+            "button_text_1": "",
+            "button_link_1": "",
+            "button_style_1": "btn--primary",
+            "button_size_1": "",
+            "button_text_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary",
+            "button_size_2": ""
+          }
+        },
+        "slide_calendar_m_es": {
+          "type": "slide",
+          "settings": {
+            "background": "shopify://shop_images/Home-Banner-Desktop-2.png",
+            "mb_background": "shopify://shop_images/Mobile-2.png",
+            "image_link": "shopify://pages/monthly-calendar",
+            "image_overlay_opacity": 0,
+            "content_position": "center",
+            "text_alignment": "center",
+            "text_color": "#000000",
+            "title": "",
+            "heading_size": "h2",
+            "heading_color": "",
+            "subheading": "",
+            "description": "",
+            "desc_size": "text-desc-base",
+            "button_text_1": "",
+            "button_link_1": "shopify://pages/monthly-calendar",
+            "button_style_1": "btn--primary",
+            "button_size_1": "",
+            "button_text_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary",
+            "button_size_2": ""
+          }
+        },
+        "slide_kits_m_es": {
+          "type": "slide",
+          "settings": {
+            "background": "shopify://shop_images/Home-Banner-Desktop-3.png",
+            "mb_background": "shopify://shop_images/Mobile-3.png",
+            "image_link": "shopify://collections/professional-kits-1",
+            "image_overlay_opacity": 0,
+            "content_position": "center",
+            "text_alignment": "center",
+            "text_color": "#000000",
+            "title": "",
+            "heading_size": "h2",
+            "heading_color": "",
+            "subheading": "",
+            "description": "",
+            "desc_size": "text-desc-base",
+            "button_text_1": "",
+            "button_link_1": "",
+            "button_style_1": "btn--primary",
+            "button_size_1": "",
+            "button_text_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary",
+            "button_size_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_lne_m_es",
+        "slide_calendar_m_es",
+        "slide_kits_m_es"
+      ],
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "container": "container-full",
+        "slideshow_height": "adapt",
+        "show_dots": false,
+        "show_nav": false,
+        "autoplay": true,
+        "autorotate_speed": 3,
+        "pagination_background": "light",
+        "controls_position": "center",
+        "pagination_style": "dots",
+        "show_text_below": false,
+        "text_alignment_mobile": "center",
+        "accessibility_info": "Slideshow about our brand",
+        "custom_id": "",
+        "custom_class": "md:hidden",
+        "enable_bg_zoom_effect": false,
+        "only_locale": "es"
       }
     },
     "featured_collection_hwLAcd": {
@@ -648,10 +783,327 @@
         "custom_class": "",
         "animations": "inherit"
       }
+    },
+    "slideshow_desktop_en": {
+      "type": "slideshow",
+      "name": "t:sections.slideshow.name",
+      "blocks": {
+        "slide_lne_en": {
+          "type": "slide",
+          "settings": {
+            "background": "shopify://shop_images/lne-best-of-the-best-2027-banner-en.png",
+            "image_link": "https://lneonline.com/best-of-the-best-poll-2027/#Peptides",
+            "image_overlay_opacity": 0,
+            "content_position": "center",
+            "text_alignment": "center",
+            "text_color": "#000000",
+            "title": "",
+            "heading_size": "h2",
+            "heading_color": "",
+            "subheading": "",
+            "description": "",
+            "desc_size": "text-desc-base",
+            "button_text_1": "",
+            "button_link_1": "",
+            "button_style_1": "btn--primary",
+            "button_size_1": "",
+            "button_text_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary",
+            "button_size_2": ""
+          }
+        },
+        "video_skforce_en": {
+          "type": "video",
+          "settings": {
+            "shopify_video": "shopify://files/videos/sk-force-banner-en-720.mp4",
+            "video_alt_text": "SK-FORCE Exo-Longevity Serum",
+            "video_link": "shopify://products/sk-force",
+            "image_overlay_opacity": 0,
+            "content_position": "center",
+            "text_alignment": "center",
+            "text_color": "#000000",
+            "title": "",
+            "heading_size": "h2",
+            "heading_color": "",
+            "subheading": "",
+            "description": "",
+            "desc_size": "text-desc-base",
+            "button_text_1": "",
+            "button_link_1": "",
+            "button_style_1": "btn--primary",
+            "button_size_1": "",
+            "button_text_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary",
+            "button_size_2": ""
+          }
+        },
+        "slide_biocollagen_en": {
+          "type": "slide",
+          "settings": {
+            "background": "shopify://shop_images/bio-collagen-therapy-banner-en.png",
+            "image_link": "shopify://products/bio-collagen-therapy-x-4",
+            "image_overlay_opacity": 0,
+            "content_position": "center",
+            "text_alignment": "center",
+            "text_color": "#000000",
+            "title": "",
+            "heading_size": "h2",
+            "heading_color": "",
+            "subheading": "",
+            "description": "",
+            "desc_size": "text-desc-base",
+            "button_text_1": "",
+            "button_link_1": "",
+            "button_style_1": "btn--primary",
+            "button_size_1": "",
+            "button_text_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary",
+            "button_size_2": ""
+          }
+        },
+        "slide_calendar_en": {
+          "type": "slide",
+          "settings": {
+            "background": "shopify://shop_images/Home-Banner-Desktop-2.png",
+            "image_link": "shopify://pages/monthly-calendar",
+            "image_overlay_opacity": 0,
+            "content_position": "center",
+            "text_alignment": "center",
+            "text_color": "#000000",
+            "title": "",
+            "heading_size": "h2",
+            "heading_color": "",
+            "subheading": "",
+            "description": "",
+            "desc_size": "text-desc-base",
+            "button_text_1": "",
+            "button_link_1": "",
+            "button_style_1": "btn--primary",
+            "button_size_1": "",
+            "button_text_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary",
+            "button_size_2": ""
+          }
+        },
+        "slide_kits_en": {
+          "type": "slide",
+          "settings": {
+            "background": "shopify://shop_images/Home-Banner-Desktop-3.png",
+            "image_link": "shopify://collections/professional-kits-1",
+            "image_overlay_opacity": 0,
+            "content_position": "center",
+            "text_alignment": "center",
+            "text_color": "#000000",
+            "title": "",
+            "heading_size": "h2",
+            "heading_color": "",
+            "subheading": "",
+            "description": "",
+            "desc_size": "text-desc-base",
+            "button_text_1": "",
+            "button_link_1": "",
+            "button_style_1": "btn--primary",
+            "button_size_1": "",
+            "button_text_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary",
+            "button_size_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_lne_en",
+        "video_skforce_en",
+        "slide_biocollagen_en",
+        "slide_calendar_en",
+        "slide_kits_en"
+      ],
+      "settings": {
+        "container": "container-full",
+        "slideshow_height": "adapt",
+        "show_dots": false,
+        "show_nav": false,
+        "autoplay": true,
+        "autorotate_speed": 5,
+        "pagination_background": "light",
+        "controls_position": "center",
+        "pagination_style": "dots",
+        "show_text_below": false,
+        "text_alignment_mobile": "center",
+        "accessibility_info": "Slideshow about our brand",
+        "custom_id": "",
+        "custom_class": "hidden md:block",
+        "enable_bg_zoom_effect": false,
+        "only_locale": "en"
+      }
+    },
+    "slideshow_desktop_es": {
+      "type": "slideshow",
+      "name": "t:sections.slideshow.name",
+      "blocks": {
+        "slide_lne_es": {
+          "type": "slide",
+          "settings": {
+            "background": "shopify://shop_images/lne-best-of-the-best-2027-banner-es.png",
+            "image_link": "https://lneonline.com/best-of-the-best-poll-2027/#Peptides",
+            "image_overlay_opacity": 0,
+            "content_position": "center",
+            "text_alignment": "center",
+            "text_color": "#000000",
+            "title": "",
+            "heading_size": "h2",
+            "heading_color": "",
+            "subheading": "",
+            "description": "",
+            "desc_size": "text-desc-base",
+            "button_text_1": "",
+            "button_link_1": "",
+            "button_style_1": "btn--primary",
+            "button_size_1": "",
+            "button_text_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary",
+            "button_size_2": ""
+          }
+        },
+        "video_skforce_es": {
+          "type": "video",
+          "settings": {
+            "shopify_video": "shopify://files/videos/sk-force-banner-es.mp4",
+            "video_alt_text": "SK-FORCE Exo-Longevity Serum",
+            "video_link": "shopify://products/sk-force",
+            "image_overlay_opacity": 0,
+            "content_position": "center",
+            "text_alignment": "center",
+            "text_color": "#000000",
+            "title": "",
+            "heading_size": "h2",
+            "heading_color": "",
+            "subheading": "",
+            "description": "",
+            "desc_size": "text-desc-base",
+            "button_text_1": "",
+            "button_link_1": "",
+            "button_style_1": "btn--primary",
+            "button_size_1": "",
+            "button_text_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary",
+            "button_size_2": ""
+          }
+        },
+        "slide_biocollagen_es": {
+          "type": "slide",
+          "settings": {
+            "background": "shopify://shop_images/bio-collagen-therapy-banner-es.png",
+            "image_link": "shopify://products/bio-collagen-therapy-x-4",
+            "image_overlay_opacity": 0,
+            "content_position": "center",
+            "text_alignment": "center",
+            "text_color": "#000000",
+            "title": "",
+            "heading_size": "h2",
+            "heading_color": "",
+            "subheading": "",
+            "description": "",
+            "desc_size": "text-desc-base",
+            "button_text_1": "",
+            "button_link_1": "",
+            "button_style_1": "btn--primary",
+            "button_size_1": "",
+            "button_text_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary",
+            "button_size_2": ""
+          }
+        },
+        "slide_calendar_es": {
+          "type": "slide",
+          "settings": {
+            "background": "shopify://shop_images/Home-Banner-Desktop-2.png",
+            "image_link": "shopify://pages/monthly-calendar",
+            "image_overlay_opacity": 0,
+            "content_position": "center",
+            "text_alignment": "center",
+            "text_color": "#000000",
+            "title": "",
+            "heading_size": "h2",
+            "heading_color": "",
+            "subheading": "",
+            "description": "",
+            "desc_size": "text-desc-base",
+            "button_text_1": "",
+            "button_link_1": "",
+            "button_style_1": "btn--primary",
+            "button_size_1": "",
+            "button_text_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary",
+            "button_size_2": ""
+          }
+        },
+        "slide_kits_es": {
+          "type": "slide",
+          "settings": {
+            "background": "shopify://shop_images/Home-Banner-Desktop-3.png",
+            "image_link": "shopify://collections/professional-kits-1",
+            "image_overlay_opacity": 0,
+            "content_position": "center",
+            "text_alignment": "center",
+            "text_color": "#000000",
+            "title": "",
+            "heading_size": "h2",
+            "heading_color": "",
+            "subheading": "",
+            "description": "",
+            "desc_size": "text-desc-base",
+            "button_text_1": "",
+            "button_link_1": "",
+            "button_style_1": "btn--primary",
+            "button_size_1": "",
+            "button_text_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary",
+            "button_size_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_lne_es",
+        "video_skforce_es",
+        "slide_biocollagen_es",
+        "slide_calendar_es",
+        "slide_kits_es"
+      ],
+      "settings": {
+        "container": "container-full",
+        "slideshow_height": "adapt",
+        "show_dots": false,
+        "show_nav": false,
+        "autoplay": true,
+        "autorotate_speed": 5,
+        "pagination_background": "light",
+        "controls_position": "center",
+        "pagination_style": "dots",
+        "show_text_below": false,
+        "text_alignment_mobile": "center",
+        "accessibility_info": "Slideshow about our brand",
+        "custom_id": "",
+        "custom_class": "hidden md:block",
+        "enable_bg_zoom_effect": false,
+        "only_locale": "es"
+      }
     }
   },
   "order": [
     "slideshow_YBLRK3",
+    "slideshow_mobile_es",
+    "slideshow_desktop_en",
+    "slideshow_desktop_es",
     "featured_collection_hwLAcd",
     "slideshow_3azpYW",
     "collection_tabs_X9GTqT",
